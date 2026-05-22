@@ -1,0 +1,383 @@
+/* ============================================= */
+/* style.css — Mo Brucelee Hero Section          */
+/* Full Cinematic Build with GSAP animations     */
+/* ============================================= */
+
+/* ── Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Hide Native Browser Scrollbar */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+}
+
+html, body {
+  -ms-overflow-style: none !important; /* IE/Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
+body {
+  background-color: var(--bg-base);
+}
+
+/* ── Custom Properties ── */
+:root {
+  --bg-base: #D4B07A;
+  --red-main: #B82535;
+  --charcoal: #181816;
+  --blob-dark: #3B312A;
+  --tab-light: #F8F8F8;
+  --grain-opacity: 0.04;
+}
+
+/* ── Body ── */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  font-family: 'Inter', sans-serif;
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Hide OS cursor only over Segment 2 — custom cursor replaces it */
+#segment-2 {
+  cursor: none;
+}
+
+/* ══════════════════════════════════════════════ */
+/* PRELOADER                                     */
+/* ══════════════════════════════════════════════ */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--charcoal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.preloader-text {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(32px, 5vw, 60px);
+  color: var(--red-main);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+
+.preloader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.preloader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--red-main);
+  border-radius: 2px;
+}
+
+.preloader-counter {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.15em;
+  opacity: 0;
+}
+
+/* ══════════════════════════════════════════════ */
+/* FILM GRAIN OVERLAY                            */
+/* ══════════════════════════════════════════════ */
+#grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+/* ══════════════════════════════════════════════ */
+/* TYPOGRAPHY                                    */
+/* ══════════════════════════════════════════════ */
+.font-display,
+.headline {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+}
+
+.font-sans {
+  font-family: 'Inter', sans-serif;
+}
+
+.headline {
+  font-size: clamp(70px, 12vw, 185px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════ */
+/* BACKGROUND ELEMENTS                           */
+/* ══════════════════════════════════════════════ */
+.bg-blob {
+  opacity: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+#line-art {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ══════════════════════════════════════════════ */
+/* NAVIGATION                                    */
+/* ══════════════════════════════════════════════ */
+.nav-link {
+  text-decoration: none;
+  position: relative;
+  padding: 6px 18px;
+  border: 2px solid #7C3524;
+  color: #7C3524;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  border-radius: 0px;
+  opacity: 0;
+  will-change: transform, opacity, background-color, color, box-shadow;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover {
+  background-color: #7C3524;
+  color: #fff !important;
+  border-color: #7C3524 !important;
+  transform: translate(-3px, -3px);
+  box-shadow: 4px 4px 0px rgba(24, 24, 22, 0.85);
+}
+
+.nav-link-gold {
+  text-decoration: none;
+  position: relative;
+  padding: 6px 18px;
+  border: 2px solid #D4B07A;
+  color: #D4B07A;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  border-radius: 0px;
+  will-change: transform, opacity, background-color, color, box-shadow;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link-gold:hover {
+  background-color: #D4B07A;
+  color: #181816 !important;
+  border-color: #D4B07A !important;
+  transform: translate(-3px, -3px);
+  box-shadow: 4px 4px 0px rgba(24, 24, 22, 0.85);
+}
+
+/* ══════════════════════════════════════════════ */
+/* CERTIFICATE FRAME STYLE                       */
+/* ══════════════════════════════════════════════ */
+
+#segment-3 {
+  cursor: none;
+}
+.cert-frame {
+  padding: 6px;
+  background: #7C3524;
+  border: 2px solid #5A2519;
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+.cert-frame::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #888;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.cert-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════ */
+/* HERO ELEMENTS — Initial Hidden States         */
+/* ══════════════════════════════════════════════ */
+#hero-headline {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#mo-portrait {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#signature-logo {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#hero-nav {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#spec-box {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+#side-tab {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ══════════════════════════════════════════════ */
+/* SPEC BOX & SIDE TAB REFINEMENTS               */
+/* ══════════════════════════════════════════════ */
+.spec-box-inner {
+  border: 1px solid rgba(24,24,22,0.4);
+  padding: 24px;
+  width: max-content;
+  backdrop-filter: blur(8px);
+  background: rgba(209,180,147,0.35);
+  transition: border-color 0.4s ease;
+}
+
+.spec-box-inner:hover {
+  border-color: var(--red-main);
+}
+
+.side-tab-container {
+  background: var(--tab-light);
+  padding: 28px 0;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.08);
+  transition: box-shadow 0.4s ease;
+}
+
+.side-tab-container:hover {
+  box-shadow: -6px 0 30px rgba(0,0,0,0.15);
+}
+
+/* ══════════════════════════════════════════════ */
+/* PORTRAIT                                      */
+/* ══════════════════════════════════════════════ */
+#mo-portrait img {
+  image-rendering: auto;
+  filter: drop-shadow(0 8px 32px rgba(24,24,22,0.25));
+}
+
+/* ══════════════════════════════════════════════ */
+/* CURSOR GLOW TRAIL EFFECT                      */
+/* ══════════════════════════════════════════════ */
+* {
+  cursor: none !important; /* Hide system cursor globally */
+}
+
+/* ══════════════════════════════════════════════ */
+/* RESPONSIVE BREAKPOINTS                        */
+/* ══════════════════════════════════════════════ */
+
+/* < 1024px: Side tab hidden via Tailwind lg:flex */
+
+@media (max-width: 768px) {
+  #mo-portrait {
+    height: 65vh !important;
+  }
+
+  .headline {
+    font-size: clamp(48px, 14vw, 100px) !important;
+  }
+
+  #signature-logo img {
+    width: 120px !important;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #mo-portrait {
+    height: 55vh !important;
+  }
+
+  .headline {
+    font-size: clamp(36px, 16vw, 72px) !important;
+  }
+}
+
+/* ══════════════════════════════════════════════ */
+/* SMOOTH SCROLL REVEAL (for future sections)    */
+/* ══════════════════════════════════════════════ */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ══════════════════════════════════════════════ */
+/* SELECTION STYLES                              */
+/* ══════════════════════════════════════════════ */
+::selection {
+  background: var(--red-main);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: var(--red-main);
+  color: #fff;
+}
+
+/* ── Scroll Icon Animation ── */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-bob {
+  animation: bob 2s infinite ease-in-out;
+}

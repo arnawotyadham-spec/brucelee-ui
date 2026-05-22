@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mo Brucelee | Limitless Performance</title>
+  <meta name="description"
+    content="Mo Brucelee - Strength & Conditioning Coach. Imitation is Limitation. Personal Records Since 2019.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=UnifrakturMaguntia&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom CSS (loads before Tailwind to establish base) -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-base': '#D4B07A',
+            'red-main': '#B82535',
+            'charcoal': '#181816',
+            'blob-dark': '#3B312A',
+            'tab-light': '#F8F8F8'
+          },
+          fontFamily: {
+            'display': ['"Anton"', 'sans-serif'],
+            'sans': ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body
+  style="background-color: var(--bg-base); margin: 0; padding: 0; font-family: 'Inter', sans-serif; color: #181816; overflow-x: hidden; cursor: none;">
+
+  <!-- ============================================= -->
+  <!-- PRELOADER                                     -->
+  <!-- ============================================= -->
+  <div id="preloader">
+    <p class="preloader-text">MO BRUCELEE</p>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+    <p class="preloader-counter">0%</p>
+  </div>
+  <!-- ============================================= -->
+  <!-- LIQUID REVEAL STROKE (SVG MASK DEFS)          -->
+  <!-- ============================================= -->
+  <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+    <defs>
+      <!-- Hardware Accelerated Luma Key for Signature Dark Red -->
+      <filter id="signature-red-mask" color-interpolation-filters="sRGB">
+        <!-- 
+          RGB: Force all pixels to Dark Red #7C3524 (0.486, 0.208, 0.141)
+          Alpha: Computed from luminance, gated by original alpha.
+            - Transparent canvas (A=0) stays transparent (no red flash)
+            - White GIF bg (R=1,G=1,B=1, A=1) alpha = -1-1-1+3 = 0 (invisible)
+            - Dark strokes (R=0,G=0,B=0, A=1) alpha = 0+0+0+3 = 3 clamped to 1 (solid)
+        -->
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.486
+          0 0 0 0 0.208
+          0 0 0 0 0.141
+          -1 -1 -1 3 0
+        " />
+        <!-- Hard threshold: alpha below 0.4 forced to 0 (kills GIF border noise), above forced to 1 (crisp strokes) -->
+        <feComponentTransfer>
+          <feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1 1 1" />
+        </feComponentTransfer>
+      </filter>
+      <!-- Hardware Accelerated Luma Key for Gold #D4B07A -->
+      <filter id="signature-gold-mask" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.831
+          0 0 0 0 0.690
+          0 0 0 0 0.478
+          -1 -1 -1 3 0
+        " />
+        <feComponentTransfer>
+          <feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1 1 1" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 40 -20" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+      <mask id="fluid-mask">
+        <g filter="url(#goo)" fill="white">
+          <circle id="trail-0" cx="-100" cy="-100" r="70" />
+          <circle id="trail-1" cx="-100" cy="-100" r="60" />
+          <circle id="trail-2" cx="-100" cy="-100" r="50" />
+          <circle id="trail-3" cx="-100" cy="-100" r="40" />
+          <circle id="trail-4" cx="-100" cy="-100" r="30" />
+          <circle id="trail-5" cx="-100" cy="-100" r="20" />
+        </g>
+      </mask>
+    </defs>
+  </svg>
+
+  <!-- ============================================= -->
+  <!-- FILM GRAIN OVERLAY                            -->
+  <!-- ============================================= -->
+  <canvas id="grain-overlay"
+    style="position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: 0.04; width: 100vw; height: 100vh;"></canvas>
+
+  <!-- ============================================= -->
+  <!-- SCROLL MASTER PIN WRAPPER                     -->
+  <!-- ============================================= -->
+  <main id="master-pin" style="position: relative; width: 100vw; height: 100vh;">
+
+    <!-- ============================================= -->
+    <!-- SEGMENT 2 â€” The Constricted Reveal Background   -->
+    <!-- ============================================= -->
+    <section id="segment-2"
+      style="position: absolute; inset: 0; z-index: 5; background-color: #4A2A22; overflow: hidden;">
+
+      <!-- Topographic Lines Array -->
+      <div id="seg2-topo" style="position: absolute; inset: 0; z-index: 1; opacity: 0.35; pointer-events: none;">
+        <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <!-- Ridge 1 -->
+          <g class="seg2-flow-cluster" stroke="#7C3524" fill="none" stroke-width="2" vector-effect="non-scaling-stroke">
+            <path d="M -200 200 Q 100 0 400 400 T 1000 300 T 1600 500" />
+            <path d="M -200 220 Q 100 20 400 420 T 1000 320 T 1600 520" />
+            <path d="M -200 240 Q 100 40 400 440 T 1000 340 T 1600 540" />
+            <path d="M -200 260 Q 100 60 400 460 T 1000 360 T 1600 560" />
+            <path d="M -200 280 Q 100 80 400 480 T 1000 380 T 1600 580" />
+            <path d="M -200 300 Q 100 100 400 500 T 1000 400 T 1600 600" />
+            <path d="M -200 320 Q 100 120 400 520 T 1000 420 T 1600 620" />
+            <path d="M -200 340 Q 100 140 400 540 T 1000 440 T 1600 640" />
+            <path d="M -200 360 Q 100 160 400 560 T 1000 460 T 1600 660" />
+          </g>
+
+          <!-- Ridge 2 -->
+          <g class="seg2-flow-cluster" stroke="#7C3524" fill="none" stroke-width="2" vector-effect="non-scaling-stroke">
+            <circle cx="1200" cy="150" r="40" />
+            <circle cx="1200" cy="150" r="60" />
+            <circle cx="1200" cy="150" r="80" />
+            <circle cx="1200" cy="150" r="100" />
+            <circle cx="1200" cy="150" r="120" />
+            <circle cx="1200" cy="150" r="140" />
+            <circle cx="1200" cy="150" r="160" />
+            <circle cx="1200" cy="150" r="180" />
+            <circle cx="1200" cy="150" r="200" />
+            <circle cx="1200" cy="150" r="220" />
+            <circle cx="1200" cy="150" r="240" />
+            <circle cx="1200" cy="150" r="260" />
+            <circle cx="1200" cy="150" r="280" />
+          </g>
+
+          <!-- Ridge 3 -->
+          <g class="seg2-flow-cluster" stroke="#7C3524" fill="none" stroke-width="2" vector-effect="non-scaling-stroke">
+            <ellipse cx="200" cy="800" rx="50" ry="80" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="70" ry="100" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="90" ry="120" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="110" ry="140" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="130" ry="160" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="150" ry="180" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="170" ry="200" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="190" ry="220" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="210" ry="240" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="230" ry="260" transform="rotate(45 200 800)" />
+            <ellipse cx="200" cy="800" rx="250" ry="280" transform="rotate(45 200 800)" />
+          </g>
+
+          <!-- Interstitial Base Rings -->
+          <g class="seg2-flow-cluster" stroke="#7C3524" fill="none" stroke-width="2" vector-effect="non-scaling-stroke">
+            <path d="M 800 900 Q 900 600 1440 800" />
+            <path d="M 800 920 Q 900 620 1440 820" />
+            <path d="M 800 940 Q 900 640 1440 840" />
+            <path d="M 800 960 Q 900 660 1440 860" />
+            <path d="M 800 980 Q 900 680 1440 880" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Infinite Marquees -->
+      <div
+        style="position: absolute; top: 50%; left: 0; transform: translateY(-50%); z-index: 10; display: flex; flex-direction: column; gap: 20px; width: 300%; white-space: nowrap;">
+        <div id="marquee-top-wrapper" style="display: flex;">
+          <h1 class="seg2-marquee-top"
+            style="font-family: 'Anton', sans-serif; font-size: clamp(80px, 12vw, 160px); color: #E94254; line-height: 0.95; margin: 0; padding-right: 50px;">
+            YOU BRING AMBITION. YOU BRING AMBITION. YOU BRING AMBITION. YOU BRING AMBITION.
+          </h1>
+        </div>
+        <div id="marquee-bottom-wrapper" style="display: flex;">
+          <h1 class="seg2-marquee-bottom"
+            style="font-family: 'Anton', sans-serif; font-size: clamp(80px, 12vw, 160px); color: #FFFFFF; line-height: 0.95; margin: 0; padding-right: 50px;">
+            I BRING RESULTS. I BRING RESULTS. I BRING RESULTS. I BRING RESULTS.
+          </h1>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Segment 2 Nav â€” lifted out of #segment-2 so zoom doesn't affect it -->
+    <nav id="seg2-nav"
+      style="position: absolute; top: 15px; right: 60px; z-index: 25; display: flex; gap: 16px; opacity: 0;">
+      <a href="#" class="nav-link-gold">About</a>
+      <a href="#" class="nav-link-gold">FAQ</a>
+      <a href="#" class="nav-link-gold">Contact</a>
+    </nav>
+
+    <!-- Segment 2 Signature â€” lifted out of #segment-2 so zoom doesn't affect it -->
+    <div id="seg2-signature"
+      style="position: absolute; z-index: 25; top: -15px; left: -10px; pointer-events: none; opacity: 0;">
+      <canvas id="seg2-signature-canvas" style="width: 180px; filter: url(#signature-gold-mask);"></canvas>
+    </div>
+
+    <!-- ============================================= -->
+
+    <!-- â”€â”€â”€ Z-LAYER 9: Dynamic Border Frame proxy â”€â”€â”€ -->
+    <!-- This sits exactly behind the Hero Section card, effectively supplying the golden matte + outer shadows! -->
+    <div id="dynamic-border" class="cert-frame" style="
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9;
+      opacity: 0;
+      pointer-events: none;
+    "></div>
+
+    <!-- HERO SECTION â€” Shrinks into a card            -->
+    <!-- ============================================= -->
+    <section id="hero-section"
+      style="position: absolute; inset: 0; z-index: 10; width: 100%; height: 100%; overflow: hidden; background-color: var(--bg-base);">
+
+      <!-- â”€â”€â”€ Z-LAYER 0: Background Canvas â”€â”€â”€ -->
+      <div id="bg-canvas"
+        style="position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background-color: var(--bg-base);">
+
+
+
+
+
+        <!-- Line Art Overlay: Decorative curves -->
+        <svg id="line-art" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"
+          preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800">
+          <!-- Solid organic blobs taking reference from Lando site -->
+          <path class="blob-shape"
+            d="M 0 300 C 200 100, 600 200, 800 400 C 1000 600, 800 900, 500 900 C 200 900, -100 700, 0 300 Z"
+            fill="white" opacity="0.08" />
+          <path class="blob-shape"
+            d="M 1000 -100 C 1300 -50, 1500 200, 1400 500 C 1300 800, 900 800, 700 500 C 500 200, 700 -150, 1000 -100 Z"
+            fill="black" opacity="0.05" />
+          <path class="blob-shape" d="M -200 600 C 100 500, 300 700, 200 900 C 100 1100, -100 1000, -300 800 Z"
+            fill="white" opacity="0.06" />
+          <path class="blob-shape" d="M 600 0 C 900 0, 1000 200, 800 300 C 600 400, 400 200, 600 0 Z" fill="black"
+            opacity="0.04" />
+
+          <path class="line-path" d="M-50 700 Q 200 100 500 350 Q 750 550 1000 200 Q 1200 -50 1500 300" stroke="#181816"
+            stroke-width="1.5" fill="none" opacity="0.45" />
+          <path class="line-path" d="M-100 400 Q 150 800 600 500 Q 900 300 1200 650 Q 1350 780 1500 600"
+            stroke="#181816" stroke-width="1.2" fill="none" opacity="0.4" />
+          <path class="line-path" d="M200 -50 Q 400 200 350 500 Q 300 750 600 820" stroke="#181816" stroke-width="1"
+            fill="none" opacity="0.4" />
+          <path class="line-path" d="M1100 -30 Q 1050 250 1150 450 Q 1250 650 1100 850" stroke="#181816"
+            stroke-width="1" fill="none" opacity="0.45" />
+          <!-- New reactive & dynamic patterns -->
+          <path class="line-path dynamic-path-1" d="M-200 800 C 400 900, 600 -200, 1600 400" stroke="#181816"
+            stroke-width="2" fill="none" opacity="0.5" />
+          <path class="line-path dynamic-path-2" d="M100 -200 Q 800 500 1500 -100" stroke="#181816" stroke-width="2.5"
+            fill="none" opacity="0.55" />
+          <path class="line-path dynamic-path-3" d="M300 1200 S 700 200 1200 0" stroke="#181816" stroke-width="1.5"
+            fill="none" opacity="0.45" />
+        </svg>
+      </div>
+
+      <!-- â”€â”€â”€ Z-LAYER 10: Headline (BEHIND portrait) â”€â”€â”€ -->
+      <h1 id="hero-headline" style="
+        position: absolute;
+        z-index: 10;
+        top: calc(50% - 60px);
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(40px, 12vw, 220px);
+        line-height: 0.9;
+        letter-spacing: 15px;
+        text-transform: uppercase;
+        color: #7C3524;
+        white-space: nowrap;
+        user-select: none;
+        pointer-events: none;
+        opacity: 0;
+        margin: 0;
+      ">
+        MO BRUCELEE
+      </h1>
+
+      <!-- â”€â”€â”€ Z-LAYER 15: Fluid Reveal Layer â”€â”€â”€ -->
+      <div id="fluid-layer" style="
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        background: #2a1610;
+        pointer-events: none;
+        --x0: -100px; --y0: -100px;
+        --x1: -100px; --y1: -100px;
+        --x2: -100px; --y2: -100px;
+        --x3: -100px; --y3: -100px;
+        --x4: -100px; --y4: -100px;
+        -webkit-mask-image: 
+          radial-gradient(var(--r0, 0px) at var(--x0) var(--y0), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r1, 0px) at var(--x1) var(--y1), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r2, 0px) at var(--x2) var(--y2), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r3, 0px) at var(--x3) var(--y3), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r4, 0px) at var(--x4) var(--y4), black 0%, black 98%, transparent 100%);
+        mask-image: 
+          radial-gradient(var(--r0, 0px) at var(--x0) var(--y0), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r1, 0px) at var(--x1) var(--y1), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r2, 0px) at var(--x2) var(--y2), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r3, 0px) at var(--x3) var(--y3), black 0%, black 98%, transparent 100%),
+          radial-gradient(var(--r4, 0px) at var(--x4) var(--y4), black 0%, black 98%, transparent 100%);
+        opacity: 1; /* Making layer fully visible by default, but hidden by mask offset */
+      ">
+        <!-- Cloned Line Art for X-Ray Inversion Effect -->
+        <svg style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"
+          preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800">
+          <path class="blob-shape"
+            d="M 0 300 C 200 100, 600 200, 800 400 C 1000 600, 800 900, 500 900 C 200 900, -100 700, 0 300 Z"
+            fill="black" opacity="0.1" />
+          <path class="blob-shape"
+            d="M 1000 -100 C 1300 -50, 1500 200, 1400 500 C 1300 800, 900 800, 700 500 C 500 200, 700 -150, 1000 -100 Z"
+            fill="white" opacity="0.1" />
+          <path class="blob-shape" d="M -200 600 C 100 500, 300 700, 200 900 C 100 1100, -100 1000, -300 800 Z"
+            fill="black" opacity="0.1" />
+          <path class="blob-shape" d="M 600 0 C 900 0, 1000 200, 800 300 C 600 400, 400 200, 600 0 Z" fill="white"
+            opacity="0.1" />
+
+          <path class="line-path" d="M-50 700 Q 200 100 500 350 Q 750 550 1000 200 Q 1200 -50 1500 300" stroke="#D4B07A"
+            stroke-width="1.5" fill="none" opacity="0.8" />
+          <path class="line-path" d="M-100 400 Q 150 800 600 500 Q 900 300 1200 650 Q 1350 780 1500 600"
+            stroke="#D4B07A" stroke-width="1.2" fill="none" opacity="0.8" />
+          <path class="line-path" d="M200 -50 Q 400 200 350 500 Q 300 750 600 820" stroke="#D4B07A" stroke-width="1"
+            fill="none" opacity="0.8" />
+          <path class="line-path" d="M1100 -30 Q 1050 250 1150 450 Q 1250 650 1100 850" stroke="#D4B07A"
+            stroke-width="1" fill="none" opacity="0.8" />
+
+          <path class="line-path dynamic-path-1" d="M-200 800 C 400 900, 600 -200, 1600 400" stroke="#D4B07A"
+            stroke-width="2" fill="none" opacity="0.8" />
+          <path class="line-path dynamic-path-2" d="M100 -200 Q 800 500 1500 -100" stroke="#D4B07A" stroke-width="2.5"
+            fill="none" opacity="0.8" />
+          <path class="line-path dynamic-path-3" d="M300 1200 S 700 200 1200 0" stroke="#D4B07A" stroke-width="1.5"
+            fill="none" opacity="0.8" />
+        </svg>
+
+        <h1 style="
+          position: absolute;
+          z-index: 10;
+          top: calc(50% - 60px);
+          left: 50%;
+          transform: translate(-50%, -50%);
+          font-family: 'Anton', sans-serif;
+          font-size: clamp(40px, 12vw, 220px);
+          line-height: 0.9;
+          letter-spacing: 15px;
+          text-transform: uppercase;
+          color: #D4B07A;
+          margin: 0;
+          white-space: nowrap;
+        ">MO BRUCELEE</h1>
+        <!-- Fluid Reveal Layer Ends here -->
+      </div>
+
+
+
+      <!-- â”€â”€â”€ Z-LAYER 18: The Constricted Card Inner UI â”€â”€â”€ -->
+      <!-- This UI natively lives inside the hero section, but ONLY fades in when the hero section compresses into a tiny 600x350 card -->
+      <div id="card-inner-ui" style="position: absolute; inset: 0; z-index: 18; pointer-events: none; opacity: 0;">
+        <div
+          style="position: absolute; top: 16px; right: 24px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 800; color: #181816; letter-spacing: 1px; z-index: 5;">
+          ABOUT &nbsp; FAQS &nbsp; CONTACT
+        </div>
+        <div
+          style="position: absolute; right: 10px; bottom: 40px; font-size: 8px; font-weight: 800; transform: rotate(-90deg) translateX(100%); transform-origin: right top; color: #181816; letter-spacing: 2px; z-index: 5;">
+          IDENTITY REBOOT &lt;
+        </div>
+      </div>
+
+      <!-- â”€â”€â”€ Z-LAYER 20: Portrait (ABOVE headline) â”€â”€â”€ -->
+      <div id="mo-portrait" style="
+        position: absolute;
+        z-index: 20;
+        top: 56%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 140vh;
+        pointer-events: none;
+        opacity: 0;
+      ">
+        <canvas id="portrait-particles" style="
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+          z-index: 0;
+          pointer-events: none;
+        "></canvas>
+        <img src="./Hero-Sec-Pics/mo-portrait.png" alt="Mo Brucelee - Strength & Conditioning Coach"
+          style="position: relative; z-index: 1; height: 100%; width: auto; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 32px rgba(24,24,22,0.25));">
+      </div>
+
+      <!-- â”€â”€â”€ Z-LAYER 30: UI Elements â”€â”€â”€ -->
+
+      <!-- Signature Logo â€” Top Left -->
+      <div id="signature-logo"
+        style="position: absolute; z-index: 30; top: -15px; left: -10px; pointer-events: none; opacity: 0;">
+        <canvas id="signature-canvas" style="width: 180px; filter: url(#signature-red-mask);"></canvas>
+      </div>
+
+      <!-- Top Navigation â€” Top Right (Desktop) -->
+      <nav id="hero-nav"
+        style="position: absolute; z-index: 30; top: 15px; right: 60px; display: flex; gap: 16px; opacity: 0;">
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">FAQ</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger â€” Top Right (Mobile only, hidden on desktop) -->
+      <button id="mobile-menu-btn"
+        style="position: absolute; z-index: 30; top: 40px; right: 20px; cursor: pointer; background: transparent; border: none; display: none;"
+        aria-label="Open menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#181816" stroke-width="2.5"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Spec Box â€” Bottom Left (Desktop) -->
+      <div id="spec-box" style="position: absolute; z-index: 30; bottom: 10px; left: 10px; opacity: 0;">
+        <div class="spec-box-inner">
+          <h2
+            style="font-family: 'Inter', sans-serif; font-size: 26px; line-height: 1.05; font-weight: 800; color: #181816; text-transform: uppercase; margin: 0;">
+            IMITATION IS<br>LIMITATION
+          </h2>
+          <div style="width: 100%; height: 1px; background: rgba(24,24,22,0.6); margin: 18px auto 14px auto;"></div>
+          <p
+            style="font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.15em; text-align: center; font-weight: 600; color: rgba(24,24,22,0.8); margin: 0;">
+            Personal Records<br>
+            Since 2017
+          </p>
+        </div>
+      </div>
+
+
+
+      <!-- Scroll Down Icon -->
+      <div id="scroll-down-icon" style="
+        position: absolute;
+        z-index: 30;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(calc(-50% + 4px));
+        opacity: 0;
+      ">
+        <svg class="animate-bob" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3524"
+          stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+          <polyline points="4 6 12 14 20 6"></polyline>
+          <polyline points="4 14 12 22 20 14"></polyline>
+        </svg>
+      </div>
+
+      </div>
+
+    </section>
+
+    <!-- Z-LAYER 99: Final Giant Signature Animation Canvas (Hovering over everything) -->
+    <canvas id="giant-signature-canvas"
+      style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 95vw; max-width: 1600px; z-index: 99; pointer-events: none; opacity: 0; filter: url(#signature-gold-mask);"></canvas>
+
+    <!-- ============================================= -->
+    <!-- SEGMENT 3 â€” The Timeline                      -->
+    <!-- ============================================= -->
+    <section id="segment-3"
+      style="position: absolute; inset: 0; z-index: 4; overflow: hidden; opacity: 0; --bg-color: #fcf1d5; --text-primary: #151515; --text-accent: #A6192E; --text-gold: #8B7D3A; --font-heading: 'Playfair Display', serif; --font-body: 'Times New Roman', serif; --font-script: 'Great Vibes', cursive; background-color: var(--bg-color);">
+
+      <!-- True Realistic Paper Texture -->
+      <div style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url('./vintage_paper.png'); background-size: cover; background-position: center; opacity: 0.9;"></div>
+      <div style="position: absolute; inset: 0; z-index: 0; pointer-events: none; 
+                  background: radial-gradient(circle at center, transparent 40%, rgba(139, 69, 19, 0.15) 100%);">
+      </div>
+
+      <style>
+        .seg3-wrapper {
+          height: 100vh;
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 2vh 2vw;
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        .seg3-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2vw;
+          flex: 1;
+          min-height: 0;
+        }
+
+        .column {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+
+        @media (max-width: 900px) {
+          .seg3-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .seg3-heading {
+          font-family: var(--font-heading);
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--text-primary);
+          mix-blend-mode: multiply;
+          opacity: 0.85;
+          text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3); /* Authentic ink bleed */
+          margin: 0;
+          line-height: 1.1;
+          flex-shrink: 0;
+        }
+
+        .seg3-text {
+          font-family: var(--font-body);
+          font-weight: 400;
+          color: var(--text-primary);
+          hyphens: auto;
+          text-justify: inter-word;
+          margin: 0;
+          text-align: justify;
+          flex-shrink: 0;
+          transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .seg3-text:hover {
+          color: #000;
+          text-shadow: 0 0 1px rgba(0,0,0,0.2);
+        }
+
+        .seg3-img-container {
+          position: relative;
+          overflow: hidden;
+          flex-shrink: 0;
+          transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+          border: 2px solid rgba(24, 24, 22, 0.85);
+          box-shadow: 6px 6px 0px rgba(24, 24, 22, 0.85);
+        }
+
+        .seg3-img-container:hover {
+          transform: translate(-4px, -4px);
+          box-shadow: 12px 12px 0px rgba(24, 24, 22, 0.85);
+          z-index: 10;
+        }
+
+        .seg3-img-container img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .seg3-img-container:hover img {
+          transform: scale(1.08);
+        }
+
+        .seg3-img-overlay {
+          position: absolute;
+          color: white;
+          font-family: var(--font-heading);
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+          z-index: 2;
+        }
+
+        .seg3-divider {
+          border-top: 1px solid #000;
+          margin: 1vh 0;
+          width: 100%;
+          flex-shrink: 0;
+        }
+      </style>
+
+      <div class="seg3-wrapper">
+        
+        <!-- Top Signature Canvas (Absolute Top Left - EXACTLY like Seg 1 & 2 bounds) -->
+        <div style="position: absolute; top: -15px; left: -10px; z-index: 50;">
+          <canvas id="seg3-signature-canvas" style="width: 180px; filter: url(#signature-red-mask);"></canvas>
+        </div>
+
+        <!-- Top Center Newsletter Title -->
+        <div style="position: absolute; top: 25px; left: 50%; transform: translateX(-50%); z-index: 50; width: 45vw; display: flex; flex-direction: column; align-items: center;">
+          <div class="seg3-divider" style="width: 100%; margin-top: 4px; margin-bottom: 0;"></div>
+          <img src="./Timeline/Untitled design (5).svg" alt="NEWSLETTER" style="width: 100%; height: auto; mix-blend-mode: multiply; opacity: 0.85; filter: drop-shadow(0px 0px 0.5px rgba(0,0,0,0.5)); margin-top: -68px; pointer-events: none;" />
+        </div>
+
+        <!-- Top Right Navigation (Absolute Top Right - EXACTLY like Seg 1 & 2 bounds) -->
+        <nav style="position: absolute; top: 15px; right: 60px; z-index: 50; display: flex; gap: 16px;">
+          <a href="#" class="nav-link-gold" style="color: var(--text-accent); font-weight: bold; text-transform: uppercase;">About</a>
+          <a href="#" class="nav-link-gold" style="color: var(--text-accent); font-weight: bold; text-transform: uppercase;">FAQ</a>
+          <a href="#" class="nav-link-gold" style="color: var(--text-accent); font-weight: bold; text-transform: uppercase;">Contact</a>
+        </nav>
+
+        <div class="seg3-grid" style="position: relative;">
+          <!-- Universal Top Grid Line (Spans identically from Col 1 text start to Col 3 text end) -->
+          <div class="seg3-divider" style="position: absolute; top: 56px; left: 80px; width: calc(100% - 80px - 90px); z-index: 10; margin: 0.5vh 0;"></div>
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ COLUMN 1 â€” LEFT â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="column" style="position: relative; padding-right: 1vw; padding-left: 80px; padding-bottom: 2vh; margin-top: -5px;">
+
+            <!-- Top Block -->
+            <div style="margin-top: 60px;">
+              <!-- Invisible Spacer (Replaced local divider) -->
+              <div style="height: 1px; margin: 0.5vh 0;"></div>
+
+              <!-- Heading -->
+              <h2 class="seg3-heading"
+                style="font-size: clamp(20px, 2.8vh, 40px); letter-spacing: 1px; text-align: center; margin: 0.5vh 0; line-height: 1; font-weight: 700;">
+                A YOUNG LOVE FOR<br>FITNESS</h2>
+
+              <!-- Divider -->
+              <div class="seg3-divider" style="margin: 0.5vh 0;"></div>
+
+              <!-- Image 1 Container -> Adjusting to crop till his hands -->
+              <div class="seg3-img-container"
+                style="border: 4px solid #000; flex: 1; min-height: 35vh; max-height: 48vh; margin: 0.8vh 0;">
+                <img src="./Timeline/WhatsApp Image 2026-04-16 at 8.14.32 PM.jpeg" alt="Gold's Gym"
+                  style="object-position: center 35%;">
+                <div class="seg3-img-overlay" style="bottom: 0.8vh; left: 0.8vw; font-size: max(1.2vh, 12px);">Gold's
+                  Gym ~ 2017</div>
+              </div>
+            </div>
+
+            <!-- Bottom Wrapper: Certificate (Left), Headers & Text (Right) -->
+            <div style="display: flex; gap: 1vw; align-items: flex-start; min-height: 0; margin-top: 2vh; flex: 1;">
+
+              <!-- Image 2 (Certificate - LEFT HALF) -->
+              <div class="seg3-img-container"
+                style="width: 40%; max-width: 140px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                <img src="./Timeline/WhatsApp Image 2026-04-16 at 8.59.50 PM.jpeg" alt="Certificate"
+                  style="object-fit: contain; width: 100%;">
+              </div>
+
+              <!-- Right Side content (Heading + Lines + Text) -->
+              <div style="width: 55%; display: flex; flex-direction: column;">
+                <!-- Divider -->
+                <div class="seg3-divider" style="margin: 0 0 0.5vh 0;"></div>
+
+                <!-- Heading -->
+                <h3 class="seg3-heading"
+                  style="font-size: clamp(14px, 2vh, 26px); text-align: center; margin: 0.3vh 0; font-weight: 700;">THE
+                  SPORTS<br>SCIENCE DEGREE!</h3>
+
+                <!-- Divider -->
+                <div class="seg3-divider" style="margin: 0.5vh 0;"></div>
+
+                <!-- Text -->
+                <p class="seg3-text" style="font-size: clamp(8px, 1.1vh, 13px); line-height: 1.5;">
+                  oh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhg vjgbjgbjvbnvvbgcbgcb bvbgvbjreshlitsxnludxvkudgvjgb
+                  jgbjvbnvvbgcbgxvkudhkdjikffvb nhcbbgbbvvbgvhvvhgvjgbjgbjvb nvvbgcbgcbbreshlitsxnludxvkud. oh u fsmch
+                  huh bludxvhkud. vhbbjvbnvbc gcgvhcjgxjnvjkvg ncgckjn cgjn v cgkg.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ COLUMN 2 â€” CENTER â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="column" style="padding: 0 calc(1vw + 10px);">
+            
+            <!-- Header Group (Left: MO / THE NAME!  ||  Right: THE STORY BEHIND / BRUCELEE) -->
+            <div style="display: flex; justify-content: space-between; width: 100%; transform: translateY(calc(2vh - 3px)); margin-top: auto; align-items: flex-end;">
+              
+              <!-- LEFT CLUSTER -->
+              <div style="display: flex; flex-direction: column; width: max-content; align-items: stretch;">
+                <div style="font-family: var(--font-heading); color: var(--text-gold); font-size: clamp(60px, 11vh, 110px); line-height: 0.8; font-weight: 800; mix-blend-mode: multiply; opacity: 0.85; text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3); text-align: center;">MO</div>
+                <div style="font-family: var(--font-body); font-weight: 800; font-size: clamp(20px, 3.5vh, 38px); text-transform: uppercase; color: var(--text-primary); line-height: 1; white-space: nowrap; mix-blend-mode: multiply; opacity: 0.85; text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3); display: flex; justify-content: space-between; width: 100%; margin-top: 6px;">
+                  <span>T</span><span>H</span><span>E</span><span style="width: 0.4em;"></span><span>N</span><span>A</span><span>M</span><span>E</span><span>!</span>
+                </div>
+              </div>
+              
+              <!-- RIGHT CLUSTER -->
+              <div style="display: flex; flex-direction: column; width: max-content; align-items: stretch;">
+                <div style="font-family: var(--font-body); font-weight: 800; font-size: clamp(22px, 4vh, 42px); text-transform: uppercase; color: var(--text-primary); line-height: 1; white-space: nowrap; mix-blend-mode: multiply; opacity: 0.85; text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3); margin-bottom: 2px;">THE STORY BEHIND</div>
+                <div style="font-family: var(--font-heading); font-weight: 800; color: var(--text-accent); font-size: clamp(45px, 8vh, 85px); text-transform: uppercase; line-height: 0.8; mix-blend-mode: multiply; opacity: 0.85; text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3); display: flex; justify-content: space-between; width: 100%;">
+                  <span>B</span><span>R</span><span>U</span><span>C</span><span>E</span><span>L</span><span>E</span><span>E</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Divider -->
+            <div class="seg3-divider" style="margin: 2vh 0 1vh 0;"></div>
+
+            <!-- Heading -->
+            <h2 class="seg3-heading" style="font-size: clamp(20px, 3.5vh, 44px); text-align: center; margin: 0; font-weight: 900; line-height: 1.1;">
+              YEARS OF EXPERIENCE<br>AND KNOWLEDGE
+            </h2>
+
+            <!-- Divider -->
+            <div class="seg3-divider" style="margin: 1vh 0 2vh 0;"></div>
+
+            <!-- Text Block Multi-column -->
+            <p class="seg3-text" style="column-count: 2; column-gap: 1vw; font-size: clamp(8px, 1.1vh, 12px); line-height: 1.5; margin-bottom: 2vh;">
+              oh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb bvbgvbjreshlitsxnludxvkudgvjgbjgbjvbnvvbgcbgxvkudh kdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcbbv bgvbjreshlitsxnludxvkudoh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb bvbgvbjreshlitsxnludxvkudgvjgbjgbjvbnvvbgcbgxvkudh njcjnskcj cnjsncks cnksnc kscnlk scnlsk nclksncls nclsn clcks nlsc ls n cls cnlsncl js cjls cljsc ljsn ljs. ksjckjsckjn kajcnkjascn kajnckja ckakjasnckjn kacnkjac nkansckja. kjnscajns ckjns ckjan c. oh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb bvbgvbjreshlitsxnludxvkudgvjgbjgbjvbnvvbgcbgxvkudh kdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcbbv bgvbjreshlitsxnludxvkudoh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb bvbgvbjreshlitsxn.
+            </p>
+
+            <!-- Image 3 (Squat) -->
+            <div class="seg3-img-container" style="min-height: 25vh; max-height: 38vh; position: relative;">
+              <img src="./Timeline/WhatsApp Image 2026-04-16 at 9.29.38 PM.jpeg" alt="World Gym" style="object-position: center 65%;">
+              <div class="seg3-img-overlay" style="top: 1vh; bottom: auto; left: 50%; transform: translateX(-50%); font-size: max(1.2vh, 12px); white-space: nowrap;">
+                World Gym ~ 2020
+              </div>
+            </div>
+          </div>
+
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ COLUMN 3 â€” RIGHT â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="column" style="padding-left: 1vw; padding-right: 90px;">
+            
+            <!-- Invisible Spacer (Replaced local divider) -->
+            <div style="height: 1px; margin: 0.5vh 0; margin-top: 60px;"></div>
+
+            <!-- Heading -->
+            <h2 class="seg3-heading" style="font-size: clamp(20px, 3.5vh, 44px); text-align: center; margin: 0; font-weight: 800; line-height: 1.1;">
+              THE MOMENT IT<br>STOPPED BEING JUST<br>A PASSION
+            </h2>
+
+            <!-- Divider -->
+            <div class="seg3-divider" style="margin: 1vh 0 2vh 0;"></div>
+
+            <!-- Text Block -->
+            <p class="seg3-text" style="font-size: clamp(8px, 1.1vh, 13px); line-height: 1.4; margin-bottom: 1vh;">
+              oh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb
+              bvbgvbjreshlitsxnludxvkudgvjgbjgbjvbnvvbgcbgxvkudhkdjikffvbnhcbb
+              gbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcbbvbgvbjreshlitsxnludxvkudoh u fsmch huh
+              hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb
+            </p>
+
+            <!-- Image 4 (Rings) -->
+            <div class="seg3-img-container" style="width: 100%; margin: 0 auto 2vh auto; aspect-ratio: 1 / 0.8; position: relative;">
+              <img src="./Timeline/WhatsApp Image 2026-04-22 at 2.50.12 PM.jpeg" alt="LA7"
+                style="object-position: center 30%;">
+              <div class="seg3-img-overlay" style="bottom: 0.8vh; right: 0.8vw; font-size: max(1.2vh, 12px);">LA7 ~ 2022
+              </div>
+            </div>
+
+            <!-- Lower Section Layout -->
+            <div style="display: flex; align-items: flex-start; gap: 1vw; margin-bottom: 0.5vh; flex-shrink: 0;">
+              
+              <!-- Going Big Column -->
+              <div style="display: flex; flex-direction: column; flex-shrink: 0; min-width: max-content;">
+                <div class="seg3-divider" style="margin: 0.5vh 0;"></div>
+                <h2 class="seg3-heading" style="font-size: clamp(24px, 3.8vh, 40px); line-height: 0.9; text-align: left; font-weight: 900; padding: 0.5vh 0; white-space: nowrap;">
+                  GOING BIG!
+                </h2>
+                <div class="seg3-divider" style="margin: 0.5vh 0;"></div>
+              </div>
+
+              <!-- Side Paragraph -->
+              <p class="seg3-text" style="flex: 1; text-align: justify; font-size: clamp(7px, 0.9vh, 10px); color: #555; line-height: 1.2; padding-top: 1vh;">
+                bbbhahanjmjmimumurunubg gyuhnhiuinlunununybybnjjuh njjmkkkkkkkoookkkkkkkk kkkkkkkk kmkkkkm,lok slokkkkk jsnckjnckjncs jscnksjnc sjcnsk cnsnncscsc cs cs casac skncks cnksnc skcn.
+              </p>
+
+            </div>
+
+            <!-- Bottom Text -->
+            <p class="seg3-text" style="text-align: justify; font-size: clamp(8px, 1.1vh, 13px); line-height: 1.4; margin-top: 2vh;">
+              oh u fsmch huh hkdjikffvbnhcbbgbbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcb
+              bvbgvbjreshlitsxnludxvkudgvjgbjgbjvbnvvbgcbgxvkudhkdjikffvbnhcbbg
+              bbvvbgvhvvhgvjgbjgbjvbnvvbgcbgcbbvbgvbjreshlitsxnludxvkudoh u fsmch
+            </p>
+
+          </div>
+
+        </div> <!-- /seg3-grid -->
+      </div> <!-- /seg3-wrapper -->
+    </section>
+
+    <!-- ============================================= -->
+    <!-- NEWSPAPER ROLL (For Transition)               -->
+    <!-- ============================================= -->
+    <style>
+      .scroll-edge {
+        position: absolute;
+        top: -10vh;
+        height: 120vh;
+        width: 60px;
+        background-image: url('./vintage_paper.png');
+        background-size: cover;
+        background-position: center;
+        z-index: 106;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .scroll-edge-left {
+        border-radius: 30px 0 0 30px;
+        box-shadow: -15px 0 30px rgba(0,0,0,0.6);
+      }
+      .scroll-edge-right {
+        border-radius: 0 30px 30px 0;
+        box-shadow: 15px 0 30px rgba(0,0,0,0.6);
+      }
+      .scroll-shading-left {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(255,255,255,0.4) 30%, transparent 80%, rgba(0,0,0,0.4) 100%);
+      }
+      .scroll-shading-right {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to left, rgba(0,0,0,0.7) 0%, rgba(255,255,255,0.4) 30%, transparent 80%, rgba(0,0,0,0.4) 100%);
+      }
+      .scroll-edge-bottom {
+        position: absolute;
+        bottom: 0;
+        left: -10vw;
+        width: 120vw;
+        height: 60px;
+        background-image: url('./vintage_paper.png');
+        background-size: cover;
+        background-position: center;
+        z-index: 106;
+        pointer-events: none;
+        border-radius: 30px 30px 0 0;
+        box-shadow: 0 -15px 30px rgba(0,0,0,0.6);
+        overflow: hidden;
+      }
+      .scroll-shading-bottom {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(255,255,255,0.4) 30%, transparent 80%, rgba(0,0,0,0.4) 100%);
+      }
+    </style>
+    <div id="scroll-edge-left" class="scroll-edge scroll-edge-left" style="left: 0; transform: translateX(100vw);">
+      <div class="scroll-shading-left"></div>
+    </div>
+    <div id="scroll-edge-right" class="scroll-edge scroll-edge-right" style="left: 0; transform: translateX(100vw);">
+      <div class="scroll-shading-right"></div>
+    </div>
+    <div id="scroll-edge-bottom" class="scroll-edge-bottom" style="transform: translateY(100vh); opacity: 0;">
+      <div class="scroll-shading-bottom"></div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- SEGMENT 4 â€” Timeline Part 2 (Newspaper Pg 2) -->
+    <!-- ============================================= -->
+    <section id="segment-4"
+      style="position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: 0;
+             --bg-color: #fcf1d5; --text-primary: #1A1A1A; --text-accent: #A32A2A;
+             --text-gold: #8B7D3A; --font-heading: 'Playfair Display', serif;
+             --font-body: 'Times New Roman', serif; --font-script: 'Great Vibes', cursive;
+             background-color: var(--bg-color);">
+
+      <!-- True Realistic Paper Texture -->
+      <div style="position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: url('./vintage_paper.png'); background-size: cover; background-position: center; opacity: 0.9;"></div>
+      <div style="position: absolute; inset: 0; z-index: 1; pointer-events: none; 
+                  background: radial-gradient(circle at center, transparent 40%, rgba(139, 69, 19, 0.15) 100%);">
+      </div>
+
+      <style>
+        .seg4-wrapper {
+          height: 100vh;
+          max-width: 1600px;
+          margin: 0 auto;
+          padding: 1.2rem 2.5rem;
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          transform: translateY(-45px); /* Shifted up by 30px as requested */
+        }
+        .seg4-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 0.2rem;
+        }
+        .seg4-script-logo {
+          font-family: var(--font-script);
+          color: var(--text-accent);
+          font-size: clamp(28px, 4vh, 48px);
+          opacity: 0.9;
+          mix-blend-mode: multiply;
+        }
+        .seg4-contact {
+          font-family: var(--font-heading);
+          font-weight: 700;
+          font-style: italic;
+          color: var(--text-accent);
+          font-size: clamp(14px, 1.8vh, 22px);
+          text-transform: uppercase;
+          letter-spacing: 0.03em;
+          mix-blend-mode: multiply;
+        }
+        .seg4-main-headline {
+          font-family: var(--font-heading);
+          font-weight: 700;
+          font-style: italic;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--text-primary);
+          font-size: clamp(26px, 4.5vh, 56px);
+          text-align: center;
+          margin: 0;
+          padding: 0.3rem 0;
+          line-height: 1.05;
+          mix-blend-mode: multiply;
+          opacity: 0.85;
+          text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3);
+        }
+        .seg4-sub-headline {
+          font-family: var(--font-heading);
+          font-weight: 700;
+          font-style: italic;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-primary);
+          font-size: clamp(24px, 4.5vh, 52px);
+          text-align: center;
+          margin: 0;
+          padding: 0.5rem 0;
+          line-height: 1.1;
+          mix-blend-mode: multiply;
+          opacity: 0.85;
+          text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3);
+        }
+        .seg4-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 1.5fr 1fr;
+          gap: 1.2vw;
+          flex: 1;
+          min-height: 0;
+        }
+        .seg4-column {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          border-left: 1px solid rgba(0,0,0,0.15);
+          padding-left: 1vw;
+        }
+        .seg4-column:first-child {
+          border-left: none;
+          padding-left: 0;
+        }
+        .seg4-divider-thick {
+          border-top: 2px solid #000;
+          width: 100%;
+          margin: 0;
+          flex-shrink: 0;
+        }
+        .seg4-text {
+          font-family: var(--font-body);
+          font-weight: 400;
+          color: var(--text-primary);
+          hyphens: auto;
+          text-justify: inter-word;
+          margin: 0;
+          text-align: justify;
+          font-size: clamp(9px, 1.2vh, 14px);
+          line-height: 1.5;
+          flex-shrink: 0;
+          transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .seg4-text:hover {
+          color: #000;
+          text-shadow: 0 0 1px rgba(0,0,0,0.2);
+        }
+        .seg4-img-container {
+          position: relative;
+          overflow: hidden;
+          flex-shrink: 0;
+          transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+          border: 2px solid rgba(24, 24, 22, 0.85);
+          box-shadow: 6px 6px 0px rgba(24, 24, 22, 0.85);
+        }
+
+        .seg4-img-container:hover {
+          transform: translate(-4px, -4px);
+          box-shadow: 12px 12px 0px rgba(24, 24, 22, 0.85);
+          z-index: 10;
+        }
+
+        .seg4-img-container img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .seg4-img-container:hover img {
+          transform: scale(1.08);
+        }
+        .seg4-img-overlay {
+          position: absolute;
+          color: white;
+          font-family: var(--font-heading);
+          font-size: max(1.2vh, 12px);
+          text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+          z-index: 2;
+          white-space: nowrap;
+        }
+        .seg4-section-heading {
+          font-family: var(--font-heading);
+          font-weight: 700;
+          font-style: italic;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-primary);
+          font-size: clamp(16px, 2.8vh, 32px);
+          text-align: center;
+          margin: 0;
+          padding: 0.4rem 0;
+          line-height: 1.1;
+          mix-blend-mode: multiply;
+          opacity: 0.85;
+          text-shadow: 0px 0px 0.5px rgba(0,0,0,0.5), 0px 0px 2px rgba(0,0,0,0.3);
+        }
+        @media (max-width: 900px) {
+          .seg4-grid { grid-template-columns: 1fr; }
+        }
+      </style>
+
+      <div class="seg4-wrapper" style="padding-top: 5rem;">
+
+        <!-- Top Signature and Navigation removed as requested -->
+
+        <!-- Main Headline Banner (spans left + center columns only, ~76% width) -->
+        <div style="max-width: 76%; margin-bottom: 0.4rem;">
+          <div class="seg4-divider-thick"></div>
+          <h1 class="seg4-main-headline">The Leap That Put Everything On The Line</h1>
+          <div class="seg4-divider-thick"></div>
+        </div>
+
+        <!-- Content Grid: ROW 1 (Top ~58%) -->
+        <div style="display: grid; grid-template-columns: 2fr 1.2fr 1fr; gap: 1.2vw; flex: 1.3; min-height: 0; overflow: visible;">
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ ROW 1 â€” LEFT â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="seg4-column">
+            <p class="seg4-text" style="margin-bottom: 0.5vh;">
+              Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and syrups. Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and the quick expansion of the product line ensured exceptional quality standards across all markets.
+            </p>
+            <!-- Floated Image + Text Wrap -->
+            <div style="display: flow-root;">
+              <div class="seg4-img-container" style="float: left; width: 33.5%; height: 37vh; margin-right: 1vw; margin-bottom: 0.5vh; position: relative; overflow: hidden;">
+                <img src="./Timeline/Timeline part 2/WhatsApp Image 2026-04-22 at 2.50.14 PM.jpeg" alt="founding templex" style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: center bottom; transform: scale(1.2) translateY(10px); transform-origin: center bottom;">
+                <div class="seg4-img-overlay" style="bottom: 0.8vh; left: 50%; transform: translateX(-50%);">founding templex-2023</div>
+              </div>
+              <p class="seg4-text">
+                Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and syrups. Under his leadership, the company gained a dominant market share and strong export presence. Expansion Phase Rapid growth in the 1980s-1990s made Vitrac a category leader in Egypt. In 2002, Hero Group acquired/merged with Vitrac, expanding it internationally. Investments and integration into Hero led to regional expansion across the Middle East &amp; Africa. Vitrac is now part of Hero Middle East &amp; Africa, operating under a global food network. It runs the largest jam factory in the Middle East &amp; Africa, maintaining high production standards. The brand remains a market leader in Egypt, offering a wide range of jams, juices, and cd shams hjyghrdggrfhf gggfghfghhhghghghgjjggghghghjyhyjhjuhjyhugigijyhgyg
+              </p>
+            </div>
+
+          </div>
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ ROW 1 â€” CENTER â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="seg4-column" style="justify-content: center;">
+            <!-- Image 2: Women's Team -->
+            <div class="seg4-img-container" style="margin-top: 45px; margin-bottom: 1vh; aspect-ratio: 16/10;">
+              <img src="./Timeline/Timeline part 2/WhatsApp Image 2026-04-22 at 2.50.13 PM (1).jpeg" alt="Zamalek Women's Team" style="object-position: center center;">
+              <div class="seg4-img-overlay" style="bottom: 0.8vh; left: 50%; transform: translateX(-50%);">Zamalek Women's First Team ~ 2025</div>
+            </div>
+            <p class="seg4-text">
+              Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, j with an unwavering commitment to quality ingredients and regional growth.
+            </p>
+          </div>
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ ROW 1 â€” RIGHT (Sidebar) â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="seg4-column">
+            <p class="seg4-text" style="margin-bottom: 1vh;">
+              Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing food brand specializing in jams, juices, kj expanding its operations across multiple new manufacturing locations.
+            </p>
+
+            <!-- Section Heading -->
+            <div class="seg4-divider-thick"></div>
+            <h2 class="seg4-section-heading" style="font-size: clamp(28px, 4.5vh, 54px); line-height: 0.95; padding: 0.5rem 0;">Conditioning<br>First Teams</h2>
+            <div class="seg4-divider-thick" style="margin-bottom: 0.8vh;"></div>
+
+            <p class="seg4-text" style="margin-bottom: 0.5vh;">
+              Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and syrups. Delivering exceptional quality and taste.
+            </p>
+            <p class="seg4-text">
+              n the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and syrups. Consistent growth marked the entire decade.
+            </p>
+          </div>
+
+        </div> <!-- /Row 1 Grid -->
+
+        <!-- Content Grid: ROW 2 (Bottom ~42%) -->
+        <div style="display: grid; grid-template-columns: 0.6fr 2.6fr 1fr; gap: 1.2vw; flex: 1; min-height: 0; overflow: visible; margin-top: 3rem;">
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ ROW 2 â€” LEFT (Jump Image) â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="seg4-column" style="justify-content: flex-start;">
+            <div id="took-flight-photo" class="seg4-img-container" style="width: 85%; max-height: 46vh; aspect-ratio: 2/3;">
+              <div class="hole-punch" style="position: absolute; inset: 0; background: black; mix-blend-mode: destination-out; opacity: 0; pointer-events: none; z-index: 1;"></div>
+              <img src="./Timeline/Timeline part 2/WhatsApp Image 2026-04-22 at 2.50.13 PM.jpeg" alt="Took Flight" style="position: relative; z-index: 2; object-fit: cover; object-position: center bottom; transform: scale(1.35); transform-origin: center bottom;">
+              <div class="seg4-img-overlay" style="bottom: 0.8vh; left: 50%; transform: translateX(-50%); position: relative; z-index: 3;">Took Flight ~ 2024</div>
+            </div>
+          </div>
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ ROW 2 â€” CENTER (Heading + Text) â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="seg4-column" style="justify-content: flex-start;">
+            <div class="seg4-divider-thick"></div>
+            <h2 class="seg4-sub-headline" style="text-align: center;">A Decade Of Experience Brought<br>To Every Athelete</h2>
+            <div class="seg4-divider-thick" style="margin-bottom: 0.8vh;"></div>
+
+            <p class="seg4-text" style="flex: 1;">
+              Founded in the 1980s by Mounir Fakhry Abdel Nour. He developed Vitrac into a leading Egyptian food brand specializing in jams, juices, and syrups. Under his leadership, the company gained a dominant market share and strong export presence. Expansion Phase Rapid growth in the 1980s-1990s made Vitrac a category leader in Egypt. In 2002, Hero Group acquired/merged with Vitrac, expanding it internationally. Investments and integration into Hero led to regional expansion across the Middle East &amp; Africa. Vitrac is now part of Hero Middle East &amp; Africa, operating under a global food network. It runs the largest jam factory in the Middle East &amp; Africa, maintaining high production standards. The brand remains a market leader in Egypt, offering a wide range of jams, juices, and cd with exceptional nutritional value and dedication to the local community.
+            </p>
+          </div>
+
+          <!-- â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ ROW 2 â€” RIGHT (Men's Team Image) â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گ -->
+          <div class="seg4-column" style="justify-content: flex-start;">
+            <div class="seg4-img-container" style="margin-top: -35px; height: calc(100% + 35px); min-height: 0;">
+              <img src="./Timeline/Timeline part 2/WhatsApp Image 2026-04-22 at 2.50.13 PM (2).jpeg" alt="Zamalek Men's Team" style="object-position: center 40%;">
+              <div class="seg4-img-overlay" style="bottom: 0.8vh; right: 1vw;">Zamalek Men's First Team ~ 2025</div>
+            </div>
+          </div>
+
+        </div> <!-- /Row 2 Grid -->
+      </div> <!-- /seg4-wrapper -->
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SEGMENT 5 â€” The Vault / Card Section        -->
+    <!-- ============================================= -->
+    <style>
+      /* Vault Specific CSS */
+      .credentials-container { position: absolute; inset: 0; top: 30px; z-index: 100; pointer-events: none; }
+      .credentials-column { position: absolute; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; justify-content: space-between; padding: 15vh 0; box-sizing: border-box; height: 100vh; align-items: center; width: 50vw; z-index: 10; pointer-events: auto; }
+      .left-stack { left: 0; }
+      .right-stack { right: 0; }
+      .gold-logo-wrapper { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px; }
+      .cert-thumb { max-width: 80px; max-height: 65px; object-fit: contain; filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.4)); border-radius: 4px; }
+      .gold-logo { max-width: 190px; max-height: 85px; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5)); }
+      .legendary-card-wrapper { position: absolute; height: 58vh; width: auto; max-width: none; display: inline-block; font-size: 0; line-height: 0; z-index: 50; pointer-events: auto; }
+      .card-inner-mask { position: absolute; top: 4%; bottom: 4%; left: 4.5%; right: 5.5%; clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%); overflow: hidden; z-index: 6; display: flex; flex-direction: column; background-color: #0E0D0C; }
+    </style>
+    
+    <section id="segment-5" style="position: absolute; inset: 0; z-index: 8; overflow: hidden; opacity: 0; background: radial-gradient(circle at center, rgba(212, 176, 122, 0.15) 0%, transparent 30%), radial-gradient(circle at center, #6A2B91 0%, #290847 35%, #051525 80%);">
+      <!-- Signature Logo — Top Left -->
+      <div id="seg5-signature-logo"
+        style="position: absolute; z-index: 999; top: -15px; left: -10px; pointer-events: none; opacity: 1;">
+        <canvas id="seg5-signature-canvas" style="width: 180px; filter: url(#signature-gold-mask);"></canvas>
+      </div>
+
+      <!-- Top Navigation — Top Right (Desktop) -->
+      <nav id="seg5-nav"
+        style="position: absolute; z-index: 999; top: 15px; right: 60px; display: flex; gap: 16px; opacity: 1;">
+        <a href="#" class="nav-link hover-scale" style="color: #D4B07A; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">About</a>
+        <a href="#" class="nav-link hover-scale" style="color: #D4B07A; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">FAQ</a>
+        <a href="#" class="nav-link hover-scale" style="color: #D4B07A; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">Contact</a>
+      </nav>
+
+      <!-- PS5 Animated Background -->
+      <style>
+        .ps5-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+        .ps5-bg::before {
+          content: ''; position: absolute; inset: -50%; width: 200%; height: 200%;
+          background: radial-gradient(ellipse at 50% 50%, rgba(212, 176, 122, 0.2) 0%, transparent 50%),
+                      radial-gradient(ellipse at 20% 80%, rgba(180, 140, 80, 0.12) 0%, transparent 40%),
+                      radial-gradient(ellipse at 80% 20%, rgba(212, 176, 122, 0.1) 0%, transparent 40%),
+                      radial-gradient(ellipse at 70% 70%, rgba(154, 116, 66, 0.1) 0%, transparent 35%);
+          animation: ps5-glow 12s ease-in-out infinite alternate;
+        }
+        @keyframes ps5-glow {
+          0% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(-3%, 2%) scale(1.05); }
+          100% { transform: translate(2%, -2%) scale(1); }
+        }
+        .ps5-streak {
+          position: absolute; border-radius: 50%;
+          background: linear-gradient(90deg, transparent, rgba(212, 176, 122, 0.12), transparent);
+          filter: blur(1px); animation: ps5-flow linear infinite;
+        }
+        @keyframes ps5-flow {
+          0% { transform: translateX(-100vw) rotate(var(--angle)); opacity: 0; }
+          10% { opacity: 1; }
+          90% { opacity: 1; }
+          100% { transform: translateX(100vw) rotate(var(--angle)); opacity: 0; }
+        }
+        .ps5-particle {
+          position: absolute; border-radius: 50%;
+          background: radial-gradient(circle, rgba(212, 176, 122, 0.7) 0%, rgba(180, 140, 80, 0.25) 40%, transparent 70%);
+          animation: ps5-float ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes ps5-float {
+          0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.4; }
+          25% { transform: translateY(-30px) translateX(15px) scale(1.1); opacity: 0.9; }
+          50% { transform: translateY(-50px) translateX(-10px) scale(0.9); opacity: 0.5; }
+          75% { transform: translateY(-20px) translateX(20px) scale(1.05); opacity: 0.8; }
+        }
+        .ps5-grid {
+          position: absolute; inset: -50%; width: 200%; height: 200%;
+          background-image: url("data:image/svg+xml,%3Csvg width='56' height='100' viewBox='0 0 56 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='rgba(212,176,122,0.06)' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='rgba(212,176,122,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+          animation: ps5-grid-move 40s linear infinite;
+        }
+        @keyframes ps5-grid-move {
+          0% { transform: translateY(0); }
+          100% { transform: translateY(-100px); }
+        }
+        .ps5-orb {
+          position: absolute; border-radius: 50%; filter: blur(80px);
+          animation: ps5-pulse ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes ps5-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.3; }
+          50% { transform: scale(1.3); opacity: 0.6; }
+        }
+      </style>
+
+      <div class="ps5-bg">
+        <div class="ps5-grid"></div>
+        <!-- Ambient orbs (12) -->
+<div class="ps5-orb" style="width: 235px; height: 235px; top: 19%; left: 21%; background: radial-gradient(circle, rgba(154,116,66,0.28), transparent); animation-duration: 12s; animation-delay: -8s;"></div>
+<div class="ps5-orb" style="width: 440px; height: 440px; top: 90%; left: 48%; background: radial-gradient(circle, rgba(154,116,66,0.29), transparent); animation-duration: 10s; animation-delay: -8s;"></div>
+<div class="ps5-orb" style="width: 323px; height: 323px; top: 2%; left: 47%; background: radial-gradient(circle, rgba(180,140,80,0.24), transparent); animation-duration: 13s; animation-delay: -7s;"></div>
+<div class="ps5-orb" style="width: 489px; height: 489px; top: 9%; left: 7%; background: radial-gradient(circle, rgba(212,176,122,0.22), transparent); animation-duration: 8s; animation-delay: -2s;"></div>
+<div class="ps5-orb" style="width: 428px; height: 428px; top: 25%; left: 48%; background: radial-gradient(circle, rgba(154,116,66,0.21), transparent); animation-duration: 12s; animation-delay: -4s;"></div>
+<div class="ps5-orb" style="width: 327px; height: 327px; top: 56%; left: 53%; background: radial-gradient(circle, rgba(180,140,80,0.31), transparent); animation-duration: 10s; animation-delay: -6s;"></div>
+<div class="ps5-orb" style="width: 319px; height: 319px; top: 62%; left: 61%; background: radial-gradient(circle, rgba(154,116,66,0.31), transparent); animation-duration: 12s; animation-delay: -7s;"></div>
+<div class="ps5-orb" style="width: 266px; height: 266px; top: 58%; left: 99%; background: radial-gradient(circle, rgba(180,140,80,0.33), transparent); animation-duration: 14s; animation-delay: -2s;"></div>
+<div class="ps5-orb" style="width: 240px; height: 240px; top: 26%; left: 34%; background: radial-gradient(circle, rgba(212,176,122,0.26), transparent); animation-duration: 13s; animation-delay: -3s;"></div>
+<div class="ps5-orb" style="width: 453px; height: 453px; top: 21%; left: 72%; background: radial-gradient(circle, rgba(180,140,80,0.26), transparent); animation-duration: 12s; animation-delay: -1s;"></div>
+<div class="ps5-orb" style="width: 206px; height: 206px; top: 58%; left: 8%; background: radial-gradient(circle, rgba(212,176,122,0.33), transparent); animation-duration: 12s; animation-delay: -3s;"></div>
+<div class="ps5-orb" style="width: 349px; height: 349px; top: 81%; left: 52%; background: radial-gradient(circle, rgba(154,116,66,0.2), transparent); animation-duration: 12s; animation-delay: -5s;"></div>
+<!-- Light streaks (24) -->
+<div class="ps5-streak" style="width: 246px; height: 2.2px; top: 43%; --angle: 1deg; animation-duration: 13s; animation-delay: -4s;"></div>
+<div class="ps5-streak" style="width: 210px; height: 1.7px; top: 73%; --angle: 2deg; animation-duration: 7s; animation-delay: -3s;"></div>
+<div class="ps5-streak" style="width: 428px; height: 2.3px; top: 87%; --angle: -2deg; animation-duration: 8s; animation-delay: -1s;"></div>
+<div class="ps5-streak" style="width: 300px; height: 2.2px; top: 35%; --angle: -3deg; animation-duration: 10s; animation-delay: -1s;"></div>
+<div class="ps5-streak" style="width: 427px; height: 1.4px; top: 49%; --angle: 0deg; animation-duration: 6s; animation-delay: -3s;"></div>
+<div class="ps5-streak" style="width: 156px; height: 1.8px; top: 69%; --angle: 4deg; animation-duration: 6s; animation-delay: -3s;"></div>
+<div class="ps5-streak" style="width: 350px; height: 1.5px; top: 54%; --angle: -2deg; animation-duration: 13s; animation-delay: -8s;"></div>
+<div class="ps5-streak" style="width: 338px; height: 2px; top: 58%; --angle: -2deg; animation-duration: 10s; animation-delay: -5s;"></div>
+<div class="ps5-streak" style="width: 377px; height: 1.4px; top: 29%; --angle: -5deg; animation-duration: 9s; animation-delay: -5s;"></div>
+<div class="ps5-streak" style="width: 321px; height: 2.4px; top: 76%; --angle: -2deg; animation-duration: 6s; animation-delay: -6s;"></div>
+<div class="ps5-streak" style="width: 437px; height: 2px; top: 47%; --angle: 2deg; animation-duration: 10s; animation-delay: -7s;"></div>
+<div class="ps5-streak" style="width: 358px; height: 2px; top: 32%; --angle: -2deg; animation-duration: 10s; animation-delay: -3s;"></div>
+<div class="ps5-streak" style="width: 441px; height: 1.7px; top: 0%; --angle: -1deg; animation-duration: 11s; animation-delay: -7s;"></div>
+<div class="ps5-streak" style="width: 339px; height: 2.3px; top: 79%; --angle: 5deg; animation-duration: 12s; animation-delay: -1s;"></div>
+<div class="ps5-streak" style="width: 345px; height: 1.5px; top: 9%; --angle: 1deg; animation-duration: 6s; animation-delay: -6s;"></div>
+<div class="ps5-streak" style="width: 393px; height: 1.1px; top: 28%; --angle: 3deg; animation-duration: 7s; animation-delay: -8s;"></div>
+<div class="ps5-streak" style="width: 320px; height: 1.2px; top: 10%; --angle: -6deg; animation-duration: 9s; animation-delay: -4s;"></div>
+<div class="ps5-streak" style="width: 311px; height: 1.8px; top: 93%; --angle: 4deg; animation-duration: 8s; animation-delay: -1s;"></div>
+<div class="ps5-streak" style="width: 372px; height: 1.8px; top: 1%; --angle: -4deg; animation-duration: 10s; animation-delay: -5s;"></div>
+<div class="ps5-streak" style="width: 221px; height: 1.5px; top: 82%; --angle: 4deg; animation-duration: 11s; animation-delay: -5s;"></div>
+<div class="ps5-streak" style="width: 232px; height: 2.3px; top: 75%; --angle: -6deg; animation-duration: 8s; animation-delay: -5s;"></div>
+<div class="ps5-streak" style="width: 176px; height: 1.6px; top: 8%; --angle: 5deg; animation-duration: 8s; animation-delay: -7s;"></div>
+<div class="ps5-streak" style="width: 197px; height: 1px; top: 8%; --angle: -1deg; animation-duration: 7s; animation-delay: -5s;"></div>
+<div class="ps5-streak" style="width: 164px; height: 1.4px; top: 28%; --angle: 3deg; animation-duration: 7s; animation-delay: -3s;"></div>
+<!-- Particles (100) -->
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 16%; left: 53%; animation-duration: 7s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 37%; left: 96%; animation-duration: 6s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 76%; left: 62%; animation-duration: 12s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 86%; left: 24%; animation-duration: 5s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 35%; left: 35%; animation-duration: 13s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 52%; left: 4%; animation-duration: 9s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 22%; left: 3%; animation-duration: 12s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 92%; left: 81%; animation-duration: 13s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 40%; left: 60%; animation-duration: 7s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 8%; left: 70%; animation-duration: 8s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 55%; left: 71%; animation-duration: 7s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 4%; left: 82%; animation-duration: 5s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 18%; left: 20%; animation-duration: 7s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 26%; left: 26%; animation-duration: 5s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 82%; left: 4%; animation-duration: 6s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 13%; left: 47%; animation-duration: 8s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 72%; left: 10%; animation-duration: 11s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 67%; left: 84%; animation-duration: 6s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 40%; left: 89%; animation-duration: 13s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 59%; left: 58%; animation-duration: 12s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 21%; left: 64%; animation-duration: 11s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 94%; left: 44%; animation-duration: 13s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 92%; left: 74%; animation-duration: 5s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 76%; left: 83%; animation-duration: 8s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 82%; left: 38%; animation-duration: 10s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 28%; left: 68%; animation-duration: 11s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 95%; left: 67%; animation-duration: 5s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 60%; left: 70%; animation-duration: 13s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 64%; left: 3%; animation-duration: 9s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 15%; left: 59%; animation-duration: 7s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 89%; left: 18%; animation-duration: 6s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 47%; left: 41%; animation-duration: 10s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 92%; left: 92%; animation-duration: 9s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 87%; left: 25%; animation-duration: 10s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 69%; left: 94%; animation-duration: 10s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 24%; left: 77%; animation-duration: 6s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 48%; left: 94%; animation-duration: 9s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 2%; left: 83%; animation-duration: 11s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 98%; left: 88%; animation-duration: 10s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 87%; left: 25%; animation-duration: 6s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 64%; left: 62%; animation-duration: 11s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 44%; left: 84%; animation-duration: 13s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 2%; left: 34%; animation-duration: 12s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 30%; left: 66%; animation-duration: 13s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 87%; left: 40%; animation-duration: 11s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 58%; left: 73%; animation-duration: 5s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 12%; left: 39%; animation-duration: 10s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 90%; left: 18%; animation-duration: 13s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 10%; left: 86%; animation-duration: 12s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 27%; left: 57%; animation-duration: 10s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 54%; left: 47%; animation-duration: 12s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 44%; left: 3%; animation-duration: 11s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 23%; left: 0%; animation-duration: 13s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 72%; left: 80%; animation-duration: 9s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 55%; left: 13%; animation-duration: 13s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 58%; left: 62%; animation-duration: 7s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 87%; left: 26%; animation-duration: 5s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 79%; left: 60%; animation-duration: 10s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 19%; left: 2%; animation-duration: 12s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 52%; left: 36%; animation-duration: 8s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 51%; left: 36%; animation-duration: 10s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 76%; left: 1%; animation-duration: 11s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 8%; left: 64%; animation-duration: 13s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 81%; left: 60%; animation-duration: 9s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 82%; left: 74%; animation-duration: 6s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 22%; left: 31%; animation-duration: 5s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 83%; left: 22%; animation-duration: 12s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 41%; left: 87%; animation-duration: 8s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 96%; left: 37%; animation-duration: 5s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 39%; left: 62%; animation-duration: 10s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 41%; left: 41%; animation-duration: 9s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 71%; left: 57%; animation-duration: 7s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 11%; left: 93%; animation-duration: 13s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 69%; left: 9%; animation-duration: 7s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 99%; left: 52%; animation-duration: 6s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 4px; height: 4px; top: 64%; left: 2%; animation-duration: 10s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 59%; left: 18%; animation-duration: 9s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 64%; left: 71%; animation-duration: 8s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 51%; left: 14%; animation-duration: 9s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 47%; left: 30%; animation-duration: 13s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 96%; left: 32%; animation-duration: 9s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 31%; left: 99%; animation-duration: 11s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 40%; left: 69%; animation-duration: 13s; animation-delay: -6s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 27%; left: 33%; animation-duration: 5s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 66%; left: 96%; animation-duration: 9s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 33%; left: 11%; animation-duration: 12s; animation-delay: -3s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 65%; left: 54%; animation-duration: 11s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 70%; left: 0%; animation-duration: 10s; animation-delay: -1s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 38%; left: 97%; animation-duration: 9s; animation-delay: -2s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 59%; left: 74%; animation-duration: 13s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 6px; height: 6px; top: 66%; left: 16%; animation-duration: 6s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 57%; left: 73%; animation-duration: 5s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 4%; left: 66%; animation-duration: 9s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 7px; height: 7px; top: 52%; left: 89%; animation-duration: 7s; animation-delay: -0s;"></div>
+<div class="ps5-particle" style="width: 3px; height: 3px; top: 7%; left: 80%; animation-duration: 7s; animation-delay: -8s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 19%; left: 43%; animation-duration: 12s; animation-delay: -5s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 31%; left: 83%; animation-duration: 12s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 48%; left: 3%; animation-duration: 7s; animation-delay: -4s;"></div>
+<div class="ps5-particle" style="width: 2px; height: 2px; top: 61%; left: 40%; animation-duration: 8s; animation-delay: -7s;"></div>
+<div class="ps5-particle" style="width: 5px; height: 5px; top: 43%; left: 63%; animation-duration: 5s; animation-delay: -4s;"></div>
+
+
+      </div>
+
+      <div class="credentials-container">
+        <!-- Left Stack -->
+        <div class="credentials-column left-stack">
+          <div class="gold-logo-wrapper hover-scale" style="margin-left: -150px;">
+            <img src="./section hadi/1st slide/ACE.png" alt="ACE" class="cert-thumb" style="max-width: 70px;">
+            <img src="./section hadi/1st slide/Founder of templex 1000+ athletes trained 10+ years of experience (2).png" alt="ACE Text" class="gold-logo">
+          </div>
+          <div class="gold-logo-wrapper hover-scale" style="margin-left: -350px;">
+            <img src="./section hadi/1st slide/IFPA.png" alt="IFPA" class="cert-thumb">
+            <img src="./section hadi/1st slide/Founder of templex 1000+ athletes trained 10+ years of experience (3).png" alt="IFPA Text" class="gold-logo">
+          </div>
+          <div class="gold-logo-wrapper hover-scale" style="margin-left: -150px;">
+            <img src="./section hadi/1st slide/NASM.png" alt="NASM" class="cert-thumb" style="max-width: 130px;">
+            <img src="./section hadi/1st slide/Founder of templex 1000+ athletes trained 10+ years of experience (4).png" alt="NASM Text" class="gold-logo" style="max-width: 130px;">
+          </div>
+        </div>
+
+
+
+        <!-- Right Stack -->
+        <div class="credentials-column right-stack">
+          <div class="gold-logo-wrapper hover-scale" style="margin-right: -150px;">
+            <img src="./section hadi/1st slide/Founder of templex 1000+ athletes trained 10+ years of experience (7).png" alt="EXOS Text" class="gold-logo">
+            <img src="./section hadi/1st slide/EXOS.png" alt="EXOS" class="cert-thumb">
+          </div>
+          <div class="gold-logo-wrapper hover-scale" style="margin-right: -350px;">
+            <img src="./section hadi/1st slide/Founder of templex 1000+ athletes trained 10+ years of experience (6).png" alt="MOVE ACADEMY Text" class="gold-logo" style="max-width: 190px;">
+            <img src="./section hadi/1st slide/CFT.png" alt="Move Academy" class="cert-thumb">
+          </div>
+          <div class="gold-logo-wrapper hover-scale" style="margin-right: -150px;">
+            <img src="./section hadi/1st slide/Founder of templex 1000+ athletes trained 10+ years of experience (5).png" alt="ASTI Text" class="gold-logo">
+            <img src="./section hadi/1st slide/CPR AED.png" alt="ASTI" class="cert-thumb">
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ATHLETE CARD CAROUSEL                         -->
+      <!-- ============================================= -->
+      <style>
+        .carousel-container {
+          position: absolute;
+          inset: 0;
+          top: 30px;
+          z-index: 200;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          perspective: 1200px;
+          pointer-events: none;
+        }
+        .carousel-track {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .athlete-card {
+          position: absolute;
+          height: 58vh;
+          width: auto;
+          max-width: none;
+          display: inline-block;
+          font-size: 0;
+          line-height: 0;
+          pointer-events: auto;
+          opacity: 0;
+          transform: scale(0.3) translateX(0px);
+          will-change: transform, opacity;
+        }
+        .athlete-card img.athlete-photo {
+          position: absolute;
+          top: calc(4% + 18px);
+          left: calc(4.5% + 21px);
+          width: calc(91% - 30px);
+          height: calc(78% - 30px);
+          object-fit: cover;
+          object-position: top;
+          z-index: 4;
+          pointer-events: none;
+          border-radius: 2px;
+        }
+        .athlete-card img.athlete-frame {
+          height: 100%;
+          width: auto;
+          position: relative;
+          z-index: 5;
+          pointer-events: none;
+          filter: saturate(0) brightness(1.8) contrast(0.9) sepia(0.15);
+        }
+        .athlete-card .athlete-name {
+          position: absolute;
+          top: -35px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 10;
+          font-family: 'Inter', sans-serif;
+          font-size: 16px;
+          font-weight: 700;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          color: #C0C0C0;
+          text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+          white-space: nowrap;
+          pointer-events: none;
+        }
+        .athlete-card .card-stats {
+          position: absolute;
+          bottom: 11%;
+          left: 15%;
+          right: 10%;
+          text-align: left;
+          font-family: 'Inter', sans-serif;
+          font-size: 8px;
+          font-weight: 800;
+          line-height: 1.25;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+          color: #4a4a4a;
+          text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.7), -1px -1px 1px rgba(0, 0, 0, 0.5);
+          z-index: 6;
+          pointer-events: none;
+        }
+        .athlete-card .card-stats ul {
+          margin: 0;
+          padding: 0;
+          list-style-type: none;
+        }
+        .athlete-card .card-stats li {
+          position: relative;
+          padding-left: 8px;
+          margin-bottom: 1px;
+        }
+        .athlete-card .card-stats li::before {
+          content: '•';
+          position: absolute;
+          left: 0;
+          top: -1px;
+          font-size: 9px;
+        }
+      </style>
+
+      <div class="carousel-container" id="athlete-carousel">
+        <div class="carousel-track">
+          <!-- Legendary Card (Brucelee) - Card 0 -->
+          <div class="legendary-card-wrapper hover-scale">
+            <div style="position: absolute; top: -35px; left: 50%; transform: translateX(-50%); font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #D4B07A; text-shadow: 0 2px 8px rgba(0,0,0,0.8); white-space: nowrap; z-index: 10; pointer-events: none;">MO BRUCELEE</div>
+            <img src="./section hadi/1st slide/new card/Untitled design (8).svg" alt="Mo Brucelee" style="position: absolute; top: calc(4% + 18px); left: calc(4.5% + 21px); width: calc(91% - 30px); height: calc(78% - 30px); object-fit: contain; object-position: top; z-index: 4; pointer-events: none;">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" style="height: 100%; width: auto; position: relative; z-index: 5; pointer-events: none;">
+          </div>
+          
+          <!-- Athlete 1 -->
+          <div class="athlete-card" data-index="0">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-26 at 1.34.57 PM.jpeg" alt="Athlete 1" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">MALAK DIAA</div>
+            <div class="card-stats"></div>
+          </div>
+          <!-- Athlete 2 -->
+          <div class="athlete-card" data-index="1">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-26 at 11.46.54 PM.jpeg" alt="Athlete 2" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">YOUSSEF BADAWY</div>
+            <div class="card-stats">
+              <ul>
+                <li>110m Hurdles Specialist</li>
+                <li>3rd Place — World Level</li>
+                <li>Elite International Competitor</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 3 -->
+          <div class="athlete-card" data-index="2">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.18 PM.jpeg" alt="Athlete 3" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">ALI EL-FOULY</div>
+            <div class="card-stats">
+              <ul>
+                <li>Star Player</li>
+                <li>Al Ahly Club — First Division</li>
+                <li>Dominant Force on the Court</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 4 -->
+          <div class="athlete-card" data-index="3">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.19 PM (1).jpeg" alt="Athlete 4" class="athlete-photo" style="object-position: 30% top;">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">JOUDY MOHAMED</div>
+            <div class="card-stats">
+              <ul>
+                <li>Youth Olympics Athlete</li>
+                <li>2nd — 2025 CAC Road Cycling</li>
+                <li>Triathlon Competitor</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 5 -->
+          <div class="athlete-card" data-index="4">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.19 PM (2).jpeg" alt="Athlete 5" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">HALA YASSER</div>
+            <div class="card-stats">
+              <ul>
+                <li>Under 18 Competitor</li>
+                <li>100m Hurdles Specialist</li>
+                <li>Rising National Talent</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 6 -->
+          <div class="athlete-card" data-index="5">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.19 PM (3).jpeg" alt="Athlete 6" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">MENNA EL-HENNAWY</div>
+            <div class="card-stats">
+              <ul>
+                <li>Zamalek Club — First Div.</li>
+                <li>Egypt National Team</li>
+                <li>Africa Cup & World Cup</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 7 -->
+          <div class="athlete-card" data-index="6">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.19 PM.jpeg" alt="Athlete 7" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">KARIM BADAWY</div>
+            <div class="card-stats">
+              <ul>
+                <li>World Ranked #143</li>
+                <li>Professional Tour Competitor</li>
+                <li>Egypt's Squash Elite</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 8 -->
+          <div class="athlete-card" data-index="7">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.20 PM.jpeg" alt="Athlete 8" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">SEIF HANY</div>
+            <div class="card-stats">
+              <ul>
+                <li>Al Ahly Club — First Div.</li>
+                <li>Egypt National Team</li>
+                <li>National Team Representative</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 9 -->
+          <div class="athlete-card" data-index="8">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.27.21 PM.jpeg" alt="Athlete 9" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">NOUR TALAAT</div>
+            <div class="card-stats">
+              <ul>
+                <li>Al Ahly Club — First Div.</li>
+                <li>Egypt National Team</li>
+                <li>National Team Representative</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Athlete 10 -->
+          <div class="athlete-card" data-index="9">
+            <img src="./section hadi/Athletes/WhatsApp Image 2026-04-28 at 12.32.42 PM.jpeg" alt="Athlete 10" class="athlete-photo">
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="athlete-frame">
+            <div class="athlete-name">MOHAMED MAGDY</div>
+            <div class="card-stats">
+              <ul>
+                <li>Star Player</li>
+                <li>Al Ahly Club — First Div.</li>
+                <li>Egypt's Handball Elite</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Platinum "YOU'RE NEXT" Card -->
+          <style>
+            .platinum-card {
+              position: absolute;
+              height: 58vh;
+              width: auto;
+              max-width: none;
+              display: inline-block;
+              font-size: 0;
+              line-height: 0;
+              pointer-events: auto;
+              opacity: 0;
+              transform: scale(0.3) translateX(0px);
+              will-change: transform, opacity;
+              cursor: pointer;
+            }
+            .platinum-card img.platinum-frame {
+              height: 100%;
+              width: auto;
+              position: relative;
+              z-index: 5;
+              pointer-events: none;
+              animation: frame-color-alt 3s ease-in-out infinite;
+            }
+            @keyframes frame-color-alt {
+              0%, 100% { filter: none; }
+              50% { filter: saturate(0) brightness(1.8) contrast(0.9) sepia(0.15); }
+            }
+            .platinum-card .platinum-bg {
+              position: absolute;
+              top: calc(4% + 18px);
+              left: calc(4.5% + 21px);
+              width: calc(91% - 30px);
+              height: calc(78% - 30px);
+              background: linear-gradient(145deg, #0E0D0C 0%, #16213e 40%, #0f3460 70%, #0E0D0C 100%);
+              z-index: 4;
+              pointer-events: none;
+              border-radius: 2px;
+            }
+            .platinum-card .platinum-text {
+              font-family: 'Anton', sans-serif;
+              font-size: clamp(22px, 3vh, 34px);
+              line-height: 1.3;
+              letter-spacing: 4px;
+              text-transform: uppercase;
+              text-align: center;
+              z-index: 6;
+              position: absolute;
+              top: calc(4% + 18px);
+              left: calc(4.5% + 21px);
+              width: calc(91% - 30px);
+              height: calc(78% - 30px);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              white-space: normal;
+              animation: text-color-alt 3s ease-in-out infinite;
+            }
+            @keyframes text-color-alt {
+              0%, 100% { color: #D4B07A; text-shadow: 0 2px 20px rgba(212, 176, 122, 0.5); }
+              50% { color: #C0C0C0; text-shadow: 0 2px 20px rgba(192, 192, 192, 0.5); }
+            }
+          </style>
+          <div class="platinum-card">
+            <div class="platinum-bg"></div>
+            <img src="./section hadi/1st slide/new card/Untitled design (10).svg" alt="Card Frame" class="platinum-frame">
+            <div class="platinum-text">YOU'RE<br>NEXT</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================= -->
+  <!-- CUSTOM FIXED SCROLLBAR THUMB                  -->
+  <!-- ============================================= -->
+  <div id="side-tab" style="
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      right: 0;
+      width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      overflow: hidden;
+    ">
+    <div class="side-tab-container"
+      style="display: flex; align-items: center; justify-content: center; padding: 18px 0; width: 100%; background: #7C3524; overflow: hidden;">
+      <p id="side-tab-text" style="
+          font-size: 8px;
+          letter-spacing: 2px;
+          font-weight: 700;
+          color: #D4B07A;
+          text-transform: uppercase;
+          writing-mode: vertical-rl;
+          transform: rotate(180deg);
+          margin: 0;
+          font-family: 'Inter', sans-serif;
+          white-space: nowrap;
+        ">
+        â—ڈ TRANSFORM NOW
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- SEGMENT 2 CUSTOM CURSOR                       -->
+  <!-- ============================================= -->
+  <div id="seg2-cursor-wrapper" style="position: fixed; inset: 0; pointer-events: none; z-index: 10000; opacity: 0;">
+    <div id="seg2-cursor-dot"
+      style="position: absolute; top: 0; left: 0; width: 24px; height: 24px; color: #D4B07A; transform: translate(-50%, -50%); will-change: transform; transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; justify-content: center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="4" x2="12" y2="20"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+      </svg>
+    </div>
+    <div id="seg2-cursor-ring"
+      style="position: absolute; top: 0; left: 0; width: 44px; height: 44px; border: 2px solid rgba(212, 176, 122, 0.7); border-radius: 50%; transform: translate(-50%, -50%); will-change: transform; transition: width 0.25s, height 0.25s, background-color 0.25s;">
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- DIMENSIONAL RIFT TRANSITION (Now DOM-based)   -->
+  <!-- ============================================= -->
+  <!-- The canvas has been removed. Transition is handled natively in main_v17.js -->
+
+  <!-- ============================================= -->
+  <!-- ONBOARDING OVERLAY                            -->
+  <!-- ============================================= -->
+  <div id="onboarding-overlay" style="position: fixed; inset: 0; z-index: 100000; display: none; opacity: 0; background: #0E0D0C;">
+    <iframe src="about:blank" style="width: 100%; height: 100%; border: none;"></iframe>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- SCRIPTS — GSAP + Custom + Three.js            -->
+  <!-- ============================================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="./main_v17.js"></script>
+</body>
+
+</html>
+
+
+

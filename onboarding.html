@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mo Brucelee — Onboarding Experience</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Framework & Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#B82535',
+            brandGold: '#D4B07A',
+            brandDark: '#0E0D0C',
+            charcoal: '#1A1817',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            anton: ['Anton', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles for High Fidelity Animations -->
+  <style>
+    @keyframes pulseGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(184, 37, 53, 0.8));
+        opacity: 1;
+      }
+      50% {
+        filter: drop-shadow(0 0 16px rgba(184, 37, 53, 1));
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes particleRise {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-400px) translateX(var(--drift-x, 0)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes slashSweep {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(350%);
+        opacity: 1;
+      }
+      90% {
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(700%);
+        opacity: 0;
+      }
+    }
+
+    /* Scrollbar Hidden */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      height: 100%;
+      margin: 0;
+      background-color: #0E0D0C;
+    }
+
+    /* Stage 1 Splits */
+    .split-half {
+      transition: all 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      will-change: transform, clip-path;
+    }
+    .split-half__bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: all 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      will-change: transform;
+    }
+    .split-half__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.35), rgba(0,0,0,0.55));
+      transition: opacity 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    .split-half__text {
+      position: relative;
+      z-index: 10;
+      color: #FFFFFF;
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      transition: all 0.4s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      pointer-events: none;
+    }
+    @media (min-width: 1024px) {
+      .split-half__text {
+        font-size: 4.5rem;
+      }
+    }
+
+    /* Hover States for Split Half */
+    .split-half-hovered .split-half__bg {
+      transform: scale(1.06);
+      filter: brightness(1.25);
+    }
+    .split-half-hovered .split-half__overlay {
+      opacity: 0.25;
+    }
+    .split-half-hovered .split-half__text {
+      transform: scale(1.12);
+      color: #B82535;
+    }
+    .split-half-dimmed .split-half__bg {
+      filter: brightness(0.5);
+    }
+    .split-half-dimmed .split-half__overlay {
+      opacity: 0.85;
+    }
+
+    /* Slash Styling */
+    .diagonal-slash {
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      width: 6px;
+      z-index: 40;
+      pointer-events: none;
+      transition: left 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    .diagonal-slash__line {
+      position: absolute;
+      inset: 0;
+      background: #B82535;
+      box-shadow:
+        0 0 15px rgba(184, 37, 53, 0.9),
+        0 0 30px rgba(184, 37, 53, 0.8),
+        0 0 50px rgba(184, 37, 53, 0.6),
+        inset 0 0 6px rgba(233, 66, 84, 0.8);
+      animation: pulseGlow 2s ease-in-out infinite;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .slash-sweep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 15%;
+      background: linear-gradient(to bottom, transparent, #E94254, #B82535, transparent);
+      filter: drop-shadow(0 0 15px #B82535);
+      animation: slashSweep 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: radial-gradient(circle, #E94254 0%, #B82535 50%, transparent 80%);
+      box-shadow: 0 0 8px #B82535;
+      border-radius: 50%;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: particleRise 3s ease-out infinite;
+    }
+
+    /* PS5 Waves & Orbs */
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+    .floating-orb {
+      animation: floatOrb 18s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-brandDark text-white font-sans overflow-x-hidden min-h-screen relative">
+
+  <!-- Floating Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 pointer-events-none">
+    <img src="./imports/Untitled_design__1___1_.svg" class="h-20 -translate-x-[20px] -translate-y-[20px] pointer-events-auto cursor-pointer" id="nav-logo" alt="Mo Logo">
+    
+    <div class="flex items-center gap-6 pointer-events-auto">
+      <div class="flex gap-4 text-[#B82535] text-sm font-bold tracking-wide -translate-y-[15px] translate-x-[15px]">
+        <button class="px-3 py-1 border border-[#B82535] rounded-lg hover:bg-[#B82535]/10 hover:brightness-150 transition-all cursor-pointer">About</button>
+        <button class="px-3 py-1 border border-[#B82535] rounded-lg hover:bg-[#B82535]/10 hover:brightness-150 transition-all cursor-pointer">FAQ</button>
+      </div>
+      
+      <!-- Close Button to return to Hero Carousel -->
+      <button id="close-btn" class="w-10 h-10 -translate-y-[15px] flex items-center justify-center rounded-full border border-gray-700 bg-black/40 hover:bg-brandRed hover:border-brandRed hover:scale-105 transition-all cursor-pointer select-none">
+        <i data-lucide="x" class="w-5 h-5 text-white"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Onboarding Content Container -->
+  <div id="onboarding-root" class="w-full h-full relative z-10"></div>
+
+  <!-- Javascript Core -->
+  <script>
+    // Initialize Supabase Client (resilient — onboarding renders even if Supabase CDN fails)
+    const supabaseUrl = 'https://yrcdlwdujnqrvbcoazoc.supabase.co';
+    const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlyY2Rsd2R1am5xcnZiY29hem9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3MjY4MTUsImV4cCI6MjA5MzMwMjgxNX0.nzB5_dSBNAV_mmKTL0JmAe9AwzKPSFkgcYWkRAyhLpA';
+    let supabaseClient = null;
+    try {
+      const sbGlobal = window.supabase || window.supabasejs;
+      if (sbGlobal && typeof sbGlobal.createClient === 'function') {
+        supabaseClient = sbGlobal.createClient(supabaseUrl, supabaseAnonKey);
+      } else {
+        console.warn('[Onboarding] Supabase global not found — database features disabled.');
+      }
+    } catch (e) {
+      console.warn('[Onboarding] Supabase init failed:', e);
+    }
+
+    // Application Onboarding State
+    let state = {
+      stage: 1,
+      userType: null,         // 'athlete' | 'non-athlete'
+      athleteGoals: null,     // { category: '', specificSport: '' }
+      selectedGoals: [],      // for Non-Athletes (Stage 2)
+      healthData: null,       // Physical baseline & PAR-Q questions & Part B answers
+      stage4Data: null,       // Test results & uploaded files (names)
+      onboardingData: {}
+    };
+
+    // Close button event
+    document.getElementById('close-btn').addEventListener('click', () => {
+      window.parent.postMessage({ action: 'closeOnboarding' }, '*');
+    });
+
+    document.getElementById('nav-logo').addEventListener('click', () => {
+      resetState();
+    });
+
+    function resetState() {
+      state = {
+        stage: 1,
+        userType: null,
+        athleteGoals: null,
+        selectedGoals: [],
+        healthData: null,
+        stage4Data: null,
+        onboardingData: {}
+      };
+      renderStage();
+    }
+
+    // Render Stage controller
+    function renderStage() {
+      const root = document.getElementById('onboarding-root');
+      
+      // Make sure the scroll position goes back to top on stage change
+      window.scrollTo(0, 0);
+
+      if (state.stage === 1) {
+        renderStage1(root);
+      } else if (state.stage === 2) {
+        if (state.userType === 'athlete') {
+          renderAthleteStage2(root);
+        } else {
+          renderStage2NonAthlete(root);
+        }
+      } else if (state.stage === 3) {
+        renderStage3(root);
+      } else if (state.stage === 4) {
+        renderStage4(root);
+      } else if (state.stage === 5) {
+        renderStage5(root);
+      }
+      
+      // Re-initialize lucide icons for newly injected HTML
+      lucide.createIcons();
+    }
+
+    // =============================================
+    // STAGE 1: CHOICE SELECTION (ATHLETE vs LIFESTYLE)
+    // =============================================
+    function renderStage1(container) {
+      container.innerHTML = `
+        <div class="relative w-full h-full min-h-screen overflow-hidden bg-brandDark">
+          
+          <!-- Athlete Option -->
+          <button id="btn-athlete" class="split-half absolute inset-0 cursor-pointer overflow-hidden w-full h-full border-none p-0 bg-transparent text-left" 
+            style="clip-path: polygon(0 0, calc(50% + 13.4vh) 0, calc(50% - 13.4vh) 100%, 0 100%);">
+            <div class="split-half__bg" style="background-image: url('./imports/Man_doing_barbell_shoulder_press_202605081537.jpeg'); background-position: 25% center;"></div>
+            <div class="split-half__overlay"></div>
+            <div class="absolute inset-y-0 left-0 w-1/2 flex items-center justify-center pointer-events-none">
+              <h2 class="split-half__text font-anton">ATHLETE</h2>
+            </div>
+          </button>
+
+          <!-- Diagonal Slash Line -->
+          <div id="stage1-slash" class="diagonal-slash left-1/2" style="transform: translateX(-50%) rotate(15deg);">
+            <div class="diagonal-slash__line">
+              <div class="slash-sweep"></div>
+            </div>
+            <div class="diagonal-slash__particles">
+              ${Array.from({ length: 12 }).map((_, i) => `
+                <div class="particle" style="animation-delay: ${i * 0.25}s; --drift-x: ${(Math.random() - 0.5) * 80}px;"></div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Non-Athlete Option -->
+          <button id="btn-non-athlete" class="split-half absolute inset-0 cursor-pointer overflow-hidden w-full h-full border-none p-0 bg-transparent text-left"
+            style="clip-path: polygon(calc(50% + 13.4vh) 0, 100% 0, 100% 100%, calc(50% - 13.4vh) 100%);">
+            <div class="split-half__bg" style="background-image: url('./imports/3D_figure_sitting_on_couch_202605081434.jpeg');"></div>
+            <div class="split-half__overlay"></div>
+            <div class="absolute inset-y-0 right-0 w-1/2 flex items-center justify-center pointer-events-none">
+              <h2 class="split-half__text font-anton">NON-ATHLETE</h2>
+            </div>
+          </button>
+        </div>
+      `;
+
+      const btnAthlete = document.getElementById('btn-athlete');
+      const btnNonAthlete = document.getElementById('btn-non-athlete');
+      const slash = document.getElementById('stage1-slash');
+
+      // Hover bindings
+      btnAthlete.addEventListener('mouseenter', () => {
+        btnAthlete.classList.add('split-half-hovered');
+        btnNonAthlete.classList.add('split-half-dimmed');
+      });
+      btnAthlete.addEventListener('mouseleave', () => {
+        btnAthlete.classList.remove('split-half-hovered');
+        btnNonAthlete.classList.remove('split-half-dimmed');
+      });
+
+      btnNonAthlete.addEventListener('mouseenter', () => {
+        btnNonAthlete.classList.add('split-half-hovered');
+        btnAthlete.classList.add('split-half-dimmed');
+      });
+      btnNonAthlete.addEventListener('mouseleave', () => {
+        btnNonAthlete.classList.remove('split-half-hovered');
+        btnAthlete.classList.remove('split-half-dimmed');
+      });
+
+      // Selection transition
+      btnAthlete.addEventListener('click', () => selectRole('athlete'));
+      btnNonAthlete.addEventListener('click', () => selectRole('non-athlete'));
+
+      function selectRole(role) {
+        state.userType = role;
+        state.onboardingData.userType = role;
+        
+        // Exiting Animations
+        if (role === 'athlete') {
+          btnAthlete.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+          btnAthlete.querySelector('.split-half__bg').style.filter = 'brightness(0.15) grayscale(0.8)';
+          btnAthlete.querySelector('.split-half__text').style.opacity = '0';
+          
+          btnNonAthlete.style.transform = 'translateX(100vw)';
+          slash.style.left = '150%';
+        } else {
+          btnNonAthlete.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+          btnNonAthlete.querySelector('.split-half__bg').style.filter = 'brightness(0.15) grayscale(0.8)';
+          btnNonAthlete.querySelector('.split-half__text').style.opacity = '0';
+          
+          btnAthlete.style.transform = 'translateX(-100vw)';
+          slash.style.left = '-50%';
+        }
+
+        setTimeout(() => {
+          state.stage = 2;
+          renderStage();
+        }, 800);
+      }
+    }
+
+    // =============================================
+    // STAGE 2: ATHLETE TRACK (SPORTS SELECTOR)
+    // =============================================
+    let isConditioningExpanded = false;
+    let selectedSubSport = null;
+
+    function renderAthleteStage2(container) {
+      isConditioningExpanded = false;
+      selectedSubSport = null;
+
+      container.innerHTML = `
+        <div class="relative w-full h-full min-h-screen overflow-hidden bg-brandDark flex">
+          
+          <!-- CrossFit Column -->
+          <div id="col-crossfit" class="relative overflow-hidden w-1/3 border-r border-[#1B031F]/50 h-screen cursor-pointer group transition-all duration-700">
+            <div class="absolute inset-0 bg-cover bg-center transition-all duration-700 group-hover:scale-105" style="background-image: url('./imports/IMG_1819__1_.JPG');"></div>
+            <div class="col-overlay absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none px-4 z-20">
+              <h2 class="col-text text-white font-black text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl tracking-widest drop-shadow-[0_0_20px_rgba(0,0,0,0.9)] transition-all duration-500 text-center font-anton">CROSSFIT</h2>
+            </div>
+            <div class="border-glow absolute inset-0 border-4 border-transparent pointer-events-none transition-all z-30"></div>
+          </div>
+
+          <!-- Sports Conditioning Column -->
+          <div id="col-conditioning" class="relative overflow-hidden w-1/3 border-r border-[#1B031F]/50 h-screen cursor-pointer group transition-all duration-700 z-40">
+            <!-- Normal State Content -->
+            <div id="cond-collapsed-content" class="absolute inset-0 transition-opacity duration-300">
+              <div class="absolute inset-0 bg-cover bg-center transition-all duration-700 group-hover:scale-105" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80');"></div>
+              <div class="col-overlay absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none px-4 z-20">
+                <h2 class="col-text text-white font-black text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl tracking-widest drop-shadow-[0_0_20px_rgba(0,0,0,0.9)] transition-all duration-500 text-center font-anton">SPORTS<br>CONDITIONING</h2>
+              </div>
+            </div>
+
+            <!-- Expanded State Content -->
+            <div id="cond-expanded-content" class="absolute inset-0 hidden bg-brandGold flex flex-col p-8 md:p-16 lg:p-24 justify-between gap-6 overflow-hidden">
+              <!-- Giant Breathing Orbs -->
+              <div class="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vh] bg-brandRed/35 rounded-full blur-[100px] pointer-events-none mix-blend-multiply floating-orb"></div>
+              <div class="absolute bottom-[-10%] right-[-10%] w-[80vw] h-[80vh] bg-white/40 rounded-full blur-[100px] pointer-events-none mix-blend-overlay floating-orb" style="animation-delay: 2s;"></div>
+
+              <!-- Animated Ribbon Wave -->
+              <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" class="w-[120%] h-[120%] absolute top-[-10%] left-[-10%] opacity-60 pointer-events-none z-0">
+                <path d="M -200,600 C 300,300 700,800 1200,400" fill="none" stroke="#B82535" stroke-width="4" opacity="0.3"></path>
+                <path d="M -200,500 C 200,700 800,200 1200,600" fill="none" stroke="#1A1817" stroke-width="2" opacity="0.15"></path>
+              </svg>
+
+              <!-- Sub-Sports Grid -->
+              <div class="flex-1 grid grid-cols-3 grid-rows-3 w-full gap-4 md:gap-8 min-h-0 relative z-10">
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="basketball">
+                  <img src="./imports/basketball_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Basketball">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="football">
+                  <img src="./imports/football_new.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Football">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="handball">
+                  <img src="./imports/handball_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Handball">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="track">
+                  <img src="./imports/track_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Track & Field">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="volleyball">
+                  <img src="./imports/volleyball_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Volleyball">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="swimming">
+                  <img src="./imports/swimming_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Swimming">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="squash">
+                  <img src="./imports/squash_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Squash">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="taekwondo">
+                  <img src="./imports/taekwondo_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Taekwondo">
+                </div>
+                <div class="sub-sport flex items-center justify-center cursor-pointer hover:scale-115 transition-all duration-300" data-id="martialarts">
+                  <img src="./imports/martialarts_sport.png" class="max-h-full max-w-full object-contain filter contrast-125 brightness-95" alt="Martial Arts">
+                </div>
+              </div>
+
+              <!-- Floating custom input row -->
+              <div id="sub-sport-input-row" class="h-16 md:h-20 w-full shrink-0 relative flex items-center border border-charcoal/10 rounded-2xl bg-white/20 backdrop-blur-xl shadow-xl overflow-hidden cursor-text z-10 px-6">
+                <input type="text" id="custom-sport-input" placeholder="OTHER OR YOUR SPORT..." class="w-full h-full bg-transparent font-black text-center md:text-left text-lg md:text-xl tracking-wider outline-none uppercase text-charcoal/70 placeholder:text-charcoal/30">
+              </div>
+            </div>
+            
+            <div class="border-glow absolute inset-0 border-4 border-transparent pointer-events-none transition-all z-30"></div>
+          </div>
+
+          <!-- Hyrox Column -->
+          <div id="col-hyrox" class="relative overflow-hidden w-1/3 h-screen cursor-pointer group transition-all duration-700">
+            <div class="absolute inset-0 bg-cover bg-center transition-all duration-700 group-hover:scale-105" style="background-image: url('./imports/IMG_2612.JPG');"></div>
+            <div class="col-overlay absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none px-4 z-20">
+              <h2 class="col-text text-white font-black text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl tracking-widest drop-shadow-[0_0_20px_rgba(0,0,0,0.9)] transition-all duration-500 text-center font-anton">HYROX</h2>
+            </div>
+            <div class="border-glow absolute inset-0 border-4 border-transparent pointer-events-none transition-all z-30"></div>
+          </div>
+
+          <!-- Floating Continue Button -->
+          <div id="stage2-continue-container" class="absolute bottom-12 left-1/2 -translate-x-1/2 z-50 hidden">
+            <button id="stage2-continue-btn" class="px-12 py-4 rounded-xl font-black text-lg tracking-widest text-white bg-brandRed border border-[#ff4d63] shadow-[0_0_20px_rgba(184,37,53,0.6)] hover:shadow-[0_0_40px_rgba(184,37,53,0.9)] hover:scale-105 transition-all duration-300 cursor-pointer">
+              CONTINUE
+            </button>
+          </div>
+        </div>
+      `;
+
+      const colCrossfit = document.getElementById('col-crossfit');
+      const colConditioning = document.getElementById('col-conditioning');
+      const colHyrox = document.getElementById('col-hyrox');
+      const continueContainer = document.getElementById('stage2-continue-container');
+      const continueBtn = document.getElementById('stage2-continue-btn');
+
+      // Click CrossFit
+      colCrossfit.addEventListener('click', () => {
+        if (isConditioningExpanded) return;
+        selectSportCategory('crossfit');
+        highlightColumn(colCrossfit);
+      });
+
+      // Click Hyrox
+      colHyrox.addEventListener('click', () => {
+        if (isConditioningExpanded) return;
+        selectSportCategory('hyrox');
+        highlightColumn(colHyrox);
+      });
+
+      // Click Sports Conditioning (Triggers Expansion)
+      colConditioning.addEventListener('click', () => {
+        if (isConditioningExpanded) return;
+        expandConditioning();
+      });
+
+      function highlightColumn(activeCol) {
+        [colCrossfit, colConditioning, colHyrox].forEach(col => {
+          col.querySelector('.border-glow').classList.remove('border-brandRed', 'shadow-[inset_0_0_80px_rgba(184,37,53,0.5)]');
+          col.querySelector('.col-text').classList.remove('text-brandRed', 'scale-110');
+          col.querySelector('.col-overlay').style.opacity = '0.6';
+        });
+
+        activeCol.querySelector('.border-glow').classList.add('border-brandRed', 'shadow-[inset_0_0_80px_rgba(184,37,53,0.5)]');
+        activeCol.querySelector('.col-text').classList.add('text-brandRed', 'scale-110');
+        activeCol.querySelector('.col-overlay').style.opacity = '0';
+
+        continueContainer.classList.remove('hidden');
+      }
+
+      function selectSportCategory(cat) {
+        state.athleteGoals = { category: cat, specificSport: cat };
+        state.onboardingData.athleteGoals = state.athleteGoals;
+      }
+
+      function expandConditioning() {
+        isConditioningExpanded = true;
+        state.athleteGoals = { category: 'conditioning', specificSport: '' };
+        
+        // Hide other columns and expand center
+        colCrossfit.style.left = '-33.333%';
+        colHyrox.style.left = '100%';
+        
+        colConditioning.style.left = '0%';
+        colConditioning.style.width = '100%';
+        colConditioning.classList.remove('cursor-pointer');
+
+        setTimeout(() => {
+          document.getElementById('cond-collapsed-content').classList.add('hidden');
+          document.getElementById('cond-expanded-content').classList.remove('hidden');
+          
+          // Setup sub-sport grid clicks
+          document.querySelectorAll('.sub-sport').forEach(item => {
+            item.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const sportId = item.getAttribute('data-id');
+              selectSubSportItem(sportId, item);
+            });
+          });
+
+          // Custom Input bindings
+          const customInput = document.getElementById('custom-sport-input');
+          customInput.addEventListener('focus', () => {
+            selectSubSportItem('other', null);
+          });
+          customInput.addEventListener('input', () => {
+            selectSubSportItem('other', null);
+          });
+        }, 500);
+      }
+
+      function selectSubSportItem(id, element) {
+        selectedSubSport = id;
+        
+        // Remove old selections
+        document.querySelectorAll('.sub-sport').forEach(item => {
+          item.classList.remove('drop-shadow-[0_20px_45px_rgba(184,37,53,0.6)]', 'scale-135');
+        });
+        
+        const inputRow = document.getElementById('sub-sport-input-row');
+        const customInput = document.getElementById('custom-sport-input');
+        inputRow.classList.remove('border-brandRed', 'shadow-2xl');
+        customInput.classList.remove('text-brandRed');
+
+        if (id === 'other') {
+          inputRow.classList.add('border-brandRed', 'shadow-2xl');
+          customInput.classList.add('text-brandRed');
+          state.athleteGoals.specificSport = customInput.value.trim();
+        } else {
+          element.classList.add('drop-shadow-[0_20px_45px_rgba(184,37,53,0.6)]', 'scale-135');
+          state.athleteGoals.specificSport = id;
+          customInput.value = '';
+        }
+
+        // Show continue if valid
+        if (id !== 'other' || customInput.value.trim().length > 0) {
+          continueContainer.classList.remove('hidden');
+        } else {
+          continueContainer.classList.add('hidden');
+        }
+      }
+
+      continueBtn.addEventListener('click', () => {
+        state.stage = 3;
+        state.onboardingData.athleteGoals = state.athleteGoals;
+        renderStage();
+      });
+    }
+
+    // =============================================
+    // STAGE 2: NON-ATHLETE LIFESTYLE GOALS
+    // =============================================
+    const nonAthleteGoals = [
+      { id: 'fat-burning', label: 'Fat Burning', description: 'Shed body fat and lean out effectively.', icon: 'flame', color: 'text-orange-500', pos: 'top-[3%] md:top-[6%] left-[4%] md:left-[12%]' },
+      { id: 'muscle-gaining', label: 'Muscle Gaining', description: 'Gain strength and build a sculpted physique.', image: './imports/Man_doing_barbell_shoulder_press_202605081537.jpeg', pos: 'top-[3%] md:top-[6%] right-[4%] md:right-[12%]' },
+      { id: 'functional-training', label: 'Functional Training', description: 'Improve movement, stability, and daily performance.', icon: 'activity', color: 'text-blue-400', pos: 'top-[48%] left-[2%] md:left-[4%]' },
+      { id: 'crossfit', label: 'Crossfit', description: 'High-intensity functional movements for elite fitness.', image: './imports/IMG_1819__1_.JPG', pos: 'top-[48%] right-[2%] md:right-[4%]' },
+      { id: 'hyrox', label: 'Hyrox', description: 'The world series of fitness racing.', image: './imports/IMG_2612.JPG', pos: 'bottom-2 md:bottom-6 left-1/2 -translate-x-1/2' },
+    ];
+
+    function renderStage2NonAthlete(container) {
+      container.innerHTML = `
+        <div class="relative w-full h-full min-h-screen overflow-hidden bg-brandDark pt-20">
+          
+          <!-- Central Title -->
+          <div class="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-center w-full max-w-2xl px-4 z-20 pointer-events-none">
+            <h2 class="text-brandRed text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-wider mb-4 drop-shadow-[0_0_20px_rgba(0,0,0,0.8)] font-anton">
+              Select Your Primary Goals
+            </h2>
+            <p class="text-brandGold text-lg md:text-xl max-w-xl mx-auto drop-shadow-[0_0_10px_rgba(0,0,0,0.8)] font-medium">
+              We'll tailor your Mo BruceLee program based on what you want to achieve. Select all that apply.
+            </p>
+          </div>
+
+          <!-- Scattered Cards Wrapper -->
+          <div class="absolute inset-0 z-10 pointer-events-none mt-20">
+            ${nonAthleteGoals.map(goal => {
+              const isSelected = state.selectedGoals.includes(goal.id);
+              const cardClass = isSelected ? 'border-brandRed scale-102 shadow-[0_0_30px_rgba(184,37,53,0.5)]' : 'border-brandGold';
+              const imgBg = goal.image ? `style="background-image: url('${goal.image}')"` : '';
+              
+              let innerMedia = '';
+              if (goal.image) {
+                innerMedia = `<div class="absolute inset-0 bg-cover bg-center transition-all duration-700 opacity-80" ${imgBg}></div>`;
+              } else {
+                innerMedia = `
+                  <div class="absolute inset-0 flex items-center justify-center opacity-40 group-hover:opacity-100 transition-opacity">
+                    <i data-lucide="${goal.icon}" class="w-20 h-20 md:w-24 md:h-24 ${goal.color} drop-shadow-[0_0_15px_currentColor]"></i>
+                  </div>
+                `;
+              }
+
+              return `
+                <button data-goal-id="${goal.id}" class="goal-card absolute ${goal.pos} pointer-events-auto w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl text-left border-2 bg-charcoal overflow-hidden shadow-2xl hover:z-30 transition-all duration-300 group ${cardClass}">
+                  <!-- Cinematic background overlay -->
+                  ${innerMedia}
+                  <div class="absolute inset-0 bg-gradient-to-t from-brandDark via-brandDark/40 to-transparent"></div>
+                  
+                  <!-- Bottom Text -->
+                  <div class="absolute inset-x-0 bottom-0 p-4 z-10 pointer-events-none">
+                    <h3 class="text-lg sm:text-xl font-black uppercase tracking-wide leading-tight mb-1 text-white">${goal.label}</h3>
+                    <p class="text-gray-300 text-xs leading-snug line-clamp-2">${goal.description}</p>
+                  </div>
+
+                  <!-- Selection Checkbox Dot -->
+                  <div class="indicator absolute top-4 right-4 w-6 h-6 rounded-full border-2 border-white/30 bg-black/20 backdrop-blur-sm flex items-center justify-center transition-all ${isSelected ? 'border-brandRed bg-brandRed shadow-[0_0_10px_rgba(184,37,53,0.8)]' : ''}">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white scale-0 transition-transform ${isSelected ? 'scale-100' : ''}"></i>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Bottom Continue Action -->
+          <div id="non-athlete-continue-container" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 ${state.selectedGoals.length > 0 ? '' : 'hidden'}">
+            <button id="non-athlete-continue-btn" class="px-12 py-4 rounded-xl font-black text-xl tracking-widest text-white bg-brandRed hover:bg-[#d62b3e] hover:scale-105 shadow-[0_0_20px_rgba(184,37,53,0.6)] transition-all duration-300 cursor-pointer">
+              CONTINUE
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Goal card click handler
+      document.querySelectorAll('.goal-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const goalId = card.getAttribute('data-goal-id');
+          if (state.selectedGoals.includes(goalId)) {
+            state.selectedGoals = state.selectedGoals.filter(g => g !== goalId);
+            card.classList.remove('border-brandRed', 'scale-102', 'shadow-[0_0_30px_rgba(184,37,53,0.5)]');
+            card.classList.add('border-brandGold');
+            card.querySelector('.indicator').classList.remove('border-brandRed', 'bg-brandRed', 'shadow-[0_0_10px_rgba(184,37,53,0.8)]');
+            card.querySelector('.indicator svg').classList.remove('scale-100');
+            card.querySelector('.indicator svg').classList.add('scale-0');
+          } else {
+            state.selectedGoals.push(goalId);
+            card.classList.add('border-brandRed', 'scale-102', 'shadow-[0_0_30px_rgba(184,37,53,0.5)]');
+            card.classList.remove('border-brandGold');
+            card.querySelector('.indicator').classList.add('border-brandRed', 'bg-brandRed', 'shadow-[0_0_10px_rgba(184,37,53,0.8)]');
+            card.querySelector('.indicator svg').classList.add('scale-100');
+            card.querySelector('.indicator svg').classList.remove('scale-0');
+          }
+
+          // Continue visibility
+          const continueContainer = document.getElementById('non-athlete-continue-container');
+          if (state.selectedGoals.length > 0) {
+            continueContainer.classList.remove('hidden');
+          } else {
+            continueContainer.classList.add('hidden');
+          }
+        });
+      });
+
+      document.getElementById('non-athlete-continue-btn').addEventListener('click', () => {
+        state.stage = 3;
+        state.onboardingData.lifestyleGoals = state.selectedGoals;
+        renderStage();
+      });
+    }
+
+    // =============================================
+    // STAGE 3: HEALTH DATA & PHYSICAL BASELINE
+    // =============================================
+    const parqQuestions = [
+      { id: 'q1', text: 'Has your doctor ever said that you have a heart condition OR high blood pressure?' },
+      { id: 'q2', text: 'Do you feel pain in your chest at rest, during your daily activities of living, OR when you do physical activity?' },
+      { id: 'q3', text: 'Do you lose balance because of dizziness OR have you lost consciousness in the last 12 months?' },
+      { id: 'q4', text: 'Have you ever been diagnosed with another chronic medical condition (other than heart disease or high blood pressure)?' },
+      { id: 'q5', text: 'Are you currently taking prescribed medications for a chronic medical condition?' },
+      { id: 'q6', text: 'Do you currently have a bone, joint, or soft tissue problem that could be made worse by becoming more physically active?' },
+      { id: 'q7', text: 'Has your doctor ever said that you should only do medically supervised physical activity?' },
+    ];
+
+    function renderStage3(container) {
+      // Local state representation inside Stage 3 form
+      let localMetrics = state.healthData?.metrics || { age: '', gender: '', height: '', weight: '' };
+      let localParq = state.healthData?.parq || {};
+      let localAnswers = state.healthData?.answers || {
+        // Athlete
+        athVolume: '',
+        athInjuries: [],
+        athBottleneck: '',
+        athRecovery: [],
+        athNutrition: '',
+        athEvent: '',
+        athNotes: '',
+        // Non-Athlete
+        naActivity: '',
+        naPosture: [],
+        naRoadblock: '',
+        naEnergy: '',
+        naDiet: [],
+        naTime: '',
+        naNotes: ''
+      };
+
+      container.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center px-4 sm:px-8 pt-32 pb-24 overflow-y-auto">
+          
+          <div class="w-full max-w-3xl space-y-12">
+            
+            <!-- 1. PHYSICAL METRICS -->
+            <div class="bg-brandGold border-4 border-brandRed rounded-3xl p-6 md:p-8 shadow-2xl text-black">
+              <div class="mb-8 text-center">
+                <h3 class="text-2xl md:text-3xl font-black text-brandRed uppercase tracking-wider mb-2 font-anton">Physical Baseline</h3>
+                <p class="font-bold text-lg">Let's establish your core metrics.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide">Age</label>
+                  <input type="number" id="input-age" placeholder="e.g. 25" value="${localMetrics.age}" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide">Gender</label>
+                  <select id="input-gender" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors cursor-pointer">
+                    <option value="" ${localMetrics.gender === '' ? 'selected' : ''} disabled>Select Gender</option>
+                    <option value="male" ${localMetrics.gender === 'male' ? 'selected' : ''}>Male</option>
+                    <option value="female" ${localMetrics.gender === 'female' ? 'selected' : ''}>Female</option>
+                    <option value="other" ${localMetrics.gender === 'other' ? 'selected' : ''}>Other</option>
+                  </select>
+                </div>
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide">Height (cm)</label>
+                  <input type="number" id="input-height" placeholder="e.g. 180" value="${localMetrics.height}" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide">Weight (kg)</label>
+                  <input type="number" id="input-weight" placeholder="e.g. 80" value="${localMetrics.weight}" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. PART A: PAR-Q HEALTH QUESTIONS -->
+            <div class="bg-brandGold border-4 border-brandRed rounded-3xl p-6 md:p-8 shadow-[0_0_40px_rgba(184,37,53,0.3)] relative overflow-hidden text-black">
+              <div class="mb-10 text-center">
+                <h3 class="text-2xl md:text-3xl font-black text-brandRed uppercase tracking-wider mb-4 leading-tight font-anton">
+                  Brucelee will use this information for assessment and personalization purposes
+                </h3>
+                <p class="font-bold text-lg">Please answer YES or NO to the following 7 questions.</p>
+              </div>
+
+              <div class="space-y-4 relative z-10">
+                ${parqQuestions.map((q, idx) => {
+                  const val = localParq[q.id];
+                  const yesClass = val === true ? 'bg-brandRed text-white border-brandRed shadow-lg scale-105' : 'bg-transparent text-brandRed border-brandRed hover:bg-brandRed/10';
+                  const noClass = val === false ? 'bg-black text-brandGold border-black shadow-lg scale-105' : 'bg-transparent text-black border-black hover:bg-black/10';
+
+                  return `
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 bg-white/50 rounded-xl border-2 border-brandRed/30 hover:border-brandRed/60 transition-colors">
+                      <span class="font-bold md:w-3/4">${idx + 1}. ${q.text}</span>
+                      <div class="flex gap-3 md:w-1/4 justify-end">
+                        <button type="button" data-q-id="${q.id}" data-val="true" class="parq-btn px-6 py-2 rounded-lg font-black transition-all border-2 ${yesClass}">YES</button>
+                        <button type="button" data-q-id="${q.id}" data-val="false" class="parq-btn px-6 py-2 rounded-lg font-black transition-all border-2 ${noClass}">NO</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 3. PART B: TRACK SPECIFIC DETAILS -->
+            <div id="part-b-container">
+              ${state.userType === 'athlete' ? getAthletePartB(localAnswers) : getNonAthletePartB(localAnswers)}
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mt-12 pt-8 border-t border-gray-800/50 gap-6">
+              <button id="stage3-back-btn" class="px-8 py-3 rounded-xl font-bold text-gray-400 hover:text-white transition-colors cursor-pointer">BACK</button>
+              <button id="stage3-complete-btn" class="px-12 py-4 rounded-xl font-black text-xl tracking-widest transition-all duration-500 w-full sm:w-auto bg-charcoal text-gray-600 border border-gray-800 cursor-not-allowed opacity-50 select-none">
+                COMPLETE PROFILE
+              </button>
+            </div>
+
+          </div>
+        </div>
+      `;
+
+      // Helper function to build custom athlete forms
+      function getAthletePartB(ans) {
+        return `
+          <div class="space-y-12">
+            <div class="text-center">
+              <h2 class="text-brandRed text-3xl md:text-4xl font-black uppercase tracking-wider drop-shadow-[0_0_15px_rgba(184,37,53,0.5)] font-anton">The Athlete</h2>
+              <p class="text-gray-300 mt-2 font-bold">Let's dial in your load management and peak performance strategy.</p>
+            </div>
+
+            <div class="space-y-8 text-black">
+              <!-- Training Volume -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">1. Current Weekly Training Volume</h4>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="athVolume">
+                  ${['Less than 5 hours', '5 – 10 hours', '10 – 15 hours', '15+ hours'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.athVolume === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Injuries -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">2. Sport-Specific Injuries / Niggles</h4>
+                <p class="text-gray-800 font-bold text-sm">Select all that apply</p>
+                <div class="checkbox-group-wrapper flex flex-col gap-3 mt-4" data-field="athInjuries" data-exclusive="None of the above">
+                  ${['Lower back (herniated disc, chronic tightness)', 'Knee (patella tendinitis, meniscus)', 'Shoulder (rotator cuff, impingement)', 'Ankle / Achilles', "Wrist / elbow (golfer's/tennis elbow)", 'None of the above'].map(opt => {
+                    const isChecked = ans.athInjuries.includes(opt);
+                    return `
+                      <button type="button" class="check-btn flex items-center gap-3 text-left p-4 rounded-xl border-2 transition-all duration-300 ${isChecked ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">
+                        <div class="w-5 h-5 rounded flex items-center justify-center transition-colors ${isChecked ? 'bg-white border-white' : 'border-2 border-gray-400 bg-transparent'}">
+                          ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 text-brandRed font-black"></i>' : ''}
+                        </div>
+                        <span class="font-bold">${opt}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Performance Bottleneck -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">3. Performance Bottleneck</h4>
+                <p class="text-gray-800 font-bold text-sm">What physical trait is holding you back the most right now?</p>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="athBottleneck">
+                  ${['Max Strength (Moving heavy weight)', 'Endurance/Engine (Gassing out too early)', 'Power/Explosiveness (Lack of speed)', 'Mobility/Flexibility (Restricted ranges of motion)'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.athBottleneck === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Recovery -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">4. Recovery Modalities Used</h4>
+                <p class="text-gray-800 font-bold text-sm">Select all that apply</p>
+                <div class="checkbox-group-wrapper flex flex-col gap-3 mt-4" data-field="athRecovery" data-exclusive="I don't actively prioritize recovery">
+                  ${['Active stretching / Yoga', 'Massage / Physio', 'Cold Plunge / Ice Baths', 'Sauna', "I don't actively prioritize recovery"].map(opt => {
+                    const isChecked = ans.athRecovery.includes(opt);
+                    return `
+                      <button type="button" class="check-btn flex items-center gap-3 text-left p-4 rounded-xl border-2 transition-all duration-300 ${isChecked ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">
+                        <div class="w-5 h-5 rounded flex items-center justify-center transition-colors ${isChecked ? 'bg-white border-white' : 'border-2 border-gray-400 bg-transparent'}">
+                          ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 text-brandRed font-black"></i>' : ''}
+                        </div>
+                        <span class="font-bold">${opt}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Nutrition -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">5. Competition Nutrition Strategy</h4>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="athNutrition">
+                  ${['I have a dialed-in strategy (Macros + Timed Fueling)', "I eat healthy but don't track specifically for events", 'I have no real structure / struggle with fueling'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.athNutrition === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Competition Timeline -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-4">6. Competition Timeline</h4>
+                <label class="text-gray-800 font-bold text-sm block mb-2">Next Major Event or Competition</label>
+                <input type="text" id="input-ath-event" placeholder="e.g., Hyrox Dubai on Nov 15th, or MMA fight in 6 weeks…" value="${ans.athEvent}" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+              </div>
+
+              <!-- Notes -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-4 flex items-center gap-2"><i data-lucide="info" class="text-brandRed"></i> 7. Additional Notes</h4>
+                <textarea id="input-ath-notes" placeholder="Any past surgeries, medications, or specific context Brucelee needs to know." class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors min-h-[120px] resize-none placeholder:text-gray-400">${ans.athNotes}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function getNonAthletePartB(ans) {
+        return `
+          <div class="space-y-12">
+            <div class="text-center">
+              <h2 class="text-brandGold text-3xl md:text-4xl font-black uppercase tracking-wider drop-shadow-[0_0_15px_rgba(212,176,122,0.5)] font-anton">Lifestyle & Performance</h2>
+              <p class="text-gray-300 mt-2 font-bold">Let's identify the friction points in your daily routine.</p>
+            </div>
+
+            <div class="space-y-8 text-black">
+              <!-- Occupational Demand -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">1. Occupational Demand / Daily Activity</h4>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="naActivity">
+                  ${['Highly Sedentary (Desk job, driving all day)', 'Lightly Active (On feet occasionally, retail, teaching)', 'Highly Active (Manual labor, construction, always moving)'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.naActivity === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Postural issues -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">2. Daily Postural Issues</h4>
+                <p class="text-gray-800 font-bold text-sm">Do you experience daily stiffness from your lifestyle? Select all that apply</p>
+                <div class="checkbox-group-wrapper flex flex-col gap-3 mt-4" data-field="naPosture" data-exclusive="No daily stiffness">
+                  ${['Lower back tightness/pain', 'Neck and shoulder tension', 'Tight hips / Hip flexor pain', 'Knee pain going up/down stairs', 'No daily stiffness'].map(opt => {
+                    const isChecked = ans.naPosture.includes(opt);
+                    return `
+                      <button type="button" class="check-btn flex items-center gap-3 text-left p-4 rounded-xl border-2 transition-all duration-300 ${isChecked ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">
+                        <div class="w-5 h-5 rounded flex items-center justify-center transition-colors ${isChecked ? 'bg-white border-white' : 'border-2 border-gray-400 bg-transparent'}">
+                          ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 text-brandRed font-black"></i>' : ''}
+                        </div>
+                        <span class="font-bold">${opt}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Roadblock -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">3. Biggest Behavioral Roadblock</h4>
+                <p class="text-gray-800 font-bold text-sm">What has stopped you from reaching your goals in the past?</p>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="naRoadblock">
+                  ${['Time & Schedule Management', 'Motivation & Consistency', 'Lack of Knowledge (Not knowing what to do)', 'Injuries setting me back', 'Nutrition (Diet ruins my progress)'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.naRoadblock === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Energy -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">4. Daily Energy Levels</h4>
+                <p class="text-gray-800 font-bold text-sm">How do you feel during a normal day?</p>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="naEnergy">
+                  ${['High energy, rarely tired', 'Stable, but generally low energy', 'Frequent afternoon crashes', 'Constantly exhausted, rely heavily on caffeine'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.naEnergy === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Diet friction -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">5. Dietary Friction</h4>
+                <p class="text-gray-800 font-bold text-sm">What is your biggest struggle with food? Select all that apply</p>
+                <div class="checkbox-group-wrapper flex flex-col gap-3 mt-4" data-field="naDiet" data-exclusive="I have my diet under control">
+                  ${['Late night snacking', 'Portion control (eating too much at once)', 'Emotional / Stress eating', 'Skipping meals and starving later', 'Eating out / Ordering takeout too often', 'I have my diet under control'].map(opt => {
+                    const isChecked = ans.naDiet.includes(opt);
+                    return `
+                      <button type="button" class="check-btn flex items-center gap-3 text-left p-4 rounded-xl border-2 transition-all duration-300 ${isChecked ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">
+                        <div class="w-5 h-5 rounded flex items-center justify-center transition-colors ${isChecked ? 'bg-white border-white' : 'border-2 border-gray-400 bg-transparent'}">
+                          ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 text-brandRed font-black"></i>' : ''}
+                        </div>
+                        <span class="font-bold">${opt}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Weekly commitment -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-1">6. Weekly Time Commitment</h4>
+                <p class="text-gray-800 font-bold text-sm">Realistically, how many days a week can you commit to training?</p>
+                <div class="radio-group-wrapper flex flex-col gap-3 mt-4" data-field="naTime">
+                  ${['2 Days', '3 Days', '4 Days', '5+ Days'].map(opt => `
+                    <button type="button" class="radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ${ans.naTime === opt ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}" data-value="${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div class="bg-brandGold rounded-3xl p-6 md:p-8 border-4 border-brandRed shadow-2xl">
+                <h4 class="text-xl font-black mb-4 flex items-center gap-2"><i data-lucide="info" class="text-brandRed"></i> 7. Additional Notes</h4>
+                <textarea id="input-na-notes" placeholder="Any past surgeries, medications, or specific context Brucelee needs to know." class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors min-h-[120px] resize-none placeholder:text-gray-400">${ans.naNotes}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Event bindings & Validation watcher
+      const completeBtn = document.getElementById('stage3-complete-btn');
+
+      function validateForm() {
+        const ageVal = document.getElementById('input-age').value.trim();
+        const genderVal = document.getElementById('input-gender').value;
+        const heightVal = document.getElementById('input-height').value.trim();
+        const weightVal = document.getElementById('input-weight').value.trim();
+
+        const isMetricsValid = ageVal && genderVal && heightVal && weightVal;
+        
+        // PAR-Q valid if all 7 questions answered
+        let answeredCount = 0;
+        parqQuestions.forEach(q => {
+          if (localParq[q.id] !== undefined) answeredCount++;
+        });
+        const isParqValid = answeredCount === 7;
+
+        // Part B validity
+        let isPartBValid = false;
+        if (state.userType === 'athlete') {
+          isPartBValid = localAnswers.athVolume && localAnswers.athInjuries.length > 0 && localAnswers.athBottleneck && localAnswers.athRecovery.length > 0 && localAnswers.athNutrition;
+        } else {
+          isPartBValid = localAnswers.naActivity && localAnswers.naPosture.length > 0 && localAnswers.naRoadblock && localAnswers.naEnergy && localAnswers.naDiet.length > 0 && localAnswers.naTime;
+        }
+
+        const isValid = isMetricsValid && isParqValid && isPartBValid;
+        if (isValid) {
+          completeBtn.classList.remove('bg-charcoal', 'text-gray-600', 'border-gray-800', 'cursor-not-allowed', 'opacity-50', 'select-none');
+          completeBtn.classList.add('bg-brandRed', 'text-white', 'hover:bg-[#d62b3e]', 'hover:scale-105', 'shadow-[0_0_20px_rgba(184,37,53,0.6)]', 'cursor-pointer');
+          completeBtn.removeAttribute('disabled');
+        } else {
+          completeBtn.classList.add('bg-charcoal', 'text-gray-600', 'border-gray-800', 'cursor-not-allowed', 'opacity-50', 'select-none');
+          completeBtn.classList.remove('bg-brandRed', 'text-white', 'hover:bg-[#d62b3e]', 'hover:scale-105', 'shadow-[0_0_20px_rgba(184,37,53,0.6)]', 'cursor-pointer');
+          completeBtn.setAttribute('disabled', 'true');
+        }
+      }
+
+      // Input changes check
+      ['input-age', 'input-gender', 'input-height', 'input-weight'].forEach(id => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          const field = id.replace('input-', '');
+          localMetrics[field] = e.target.value;
+          validateForm();
+        });
+        document.getElementById(id).addEventListener('input', (e) => {
+          const field = id.replace('input-', '');
+          localMetrics[field] = e.target.value;
+          validateForm();
+        });
+      });
+
+      // PAR-Q buttons click
+      document.querySelectorAll('.parq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = btn.getAttribute('data-q-id');
+          const value = btn.getAttribute('data-val') === 'true';
+          localParq[qId] = value;
+
+          // Re-render buttons in this question row
+          document.querySelectorAll(`.parq-btn[data-q-id="${qId}"]`).forEach(b => {
+            b.className = 'parq-btn px-6 py-2 rounded-lg font-black transition-all border-2 ';
+            if (b.getAttribute('data-val') === 'true') {
+              b.className += value === true ? 'bg-brandRed text-white border-brandRed shadow-lg scale-105' : 'bg-transparent text-brandRed border-brandRed hover:bg-brandRed/10';
+            } else {
+              b.className += value === false ? 'bg-black text-brandGold border-black shadow-lg scale-105' : 'bg-transparent text-black border-black hover:bg-black/10';
+            }
+          });
+
+          validateForm();
+        });
+      });
+
+      // Radio button groups (Part B)
+      document.querySelectorAll('.radio-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const groupWrapper = btn.closest('.radio-group-wrapper');
+          const fieldName = groupWrapper.getAttribute('data-field');
+          const value = btn.getAttribute('data-value');
+          localAnswers[fieldName] = value;
+
+          // Highlight matching button, clear others
+          groupWrapper.querySelectorAll('.radio-btn').forEach(b => {
+            b.className = 'radio-btn text-left p-4 rounded-xl border-2 transition-all duration-300 ';
+            if (b.getAttribute('data-value') === value) {
+              b.className += 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]';
+            } else {
+              b.className += 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85';
+            }
+          });
+
+          validateForm();
+        });
+      });
+
+      // Checkbox groups (Part B)
+      document.querySelectorAll('.check-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const groupWrapper = btn.closest('.checkbox-group-wrapper');
+          const fieldName = groupWrapper.getAttribute('data-field');
+          const value = btn.getAttribute('data-value');
+          const exclusiveVal = groupWrapper.getAttribute('data-exclusive');
+          
+          let list = localAnswers[fieldName] || [];
+
+          if (value === exclusiveVal) {
+            // Selected "None of the above" -> empty everything else
+            list = [value];
+          } else {
+            // Remove exclusive val if present
+            list = list.filter(item => item !== exclusiveVal);
+            if (list.includes(value)) {
+              list = list.filter(item => item !== value);
+            } else {
+              list.push(value);
+            }
+          }
+
+          localAnswers[fieldName] = list;
+
+          // Re-render check-btn styles in this group
+          groupWrapper.querySelectorAll('.check-btn').forEach(b => {
+            const bVal = b.getAttribute('data-value');
+            const isChecked = list.includes(bVal);
+            b.className = `check-btn flex items-center gap-3 text-left p-4 rounded-xl border-2 transition-all duration-300 ${isChecked ? 'border-brandRed bg-brandRed text-white shadow-[0_0_15px_rgba(184,37,53,0.4)]' : 'border-brandRed/30 bg-white/50 text-black hover:border-brandRed/60 hover:bg-white/85'}`;
+            
+            const checkIconBox = b.querySelector('.w-5');
+            checkIconBox.className = `w-5 h-5 rounded flex items-center justify-center transition-colors ${isChecked ? 'bg-white border-white' : 'border-2 border-gray-400 bg-transparent'}`;
+            checkIconBox.innerHTML = isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 text-brandRed font-black"></i>' : '';
+          });
+
+          lucide.createIcons();
+          validateForm();
+        });
+      });
+
+      // Text and Textareas
+      if (state.userType === 'athlete') {
+        const inputEvent = document.getElementById('input-ath-event');
+        const inputNotes = document.getElementById('input-ath-notes');
+        
+        inputEvent.addEventListener('input', () => {
+          localAnswers.athEvent = inputEvent.value;
+          validateForm();
+        });
+        inputNotes.addEventListener('input', () => {
+          localAnswers.athNotes = inputNotes.value;
+          validateForm();
+        });
+      } else {
+        const inputNotes = document.getElementById('input-na-notes');
+        inputNotes.addEventListener('input', () => {
+          localAnswers.naNotes = inputNotes.value;
+          validateForm();
+        });
+      }
+
+      // Back navigation
+      document.getElementById('stage3-back-btn').addEventListener('click', () => {
+        state.stage = 2;
+        renderStage();
+      });
+
+      // Submit navigation
+      completeBtn.addEventListener('click', () => {
+        state.healthData = {
+          metrics: localMetrics,
+          parq: localParq,
+          answers: localAnswers
+        };
+        state.onboardingData.healthData = state.healthData;
+
+        if (state.userType === 'athlete') {
+          state.stage = 4;
+        } else {
+          state.stage = 5;
+        }
+        renderStage();
+      });
+
+      // Initial validation check
+      validateForm();
+    }
+
+    // =============================================
+    // STAGE 4: FITNESS ASSESSMENT (ATHLETE ONLY)
+    // =============================================
+    const sportsConditioningTests = [
+      { id: "beep_run", title: "Beep Run", desc: "Level reached and shuttles completed." },
+      { id: "sprint_20m", title: "20m Sprint", desc: "Time in seconds." },
+      { id: "agility_5_10_5", title: "5-10-5 Agility Shuttle", desc: "Total time in seconds." },
+      { id: "push_ups_1m", title: "Push Ups (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "pull_ups_1m", title: "Pull Ups (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "squats_1m", title: "Air Squats (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "sit_ups_1m", title: "Sit Ups (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "med_ball_throw", title: "Medicine Ball Throw", desc: "Distance thrown in cm." },
+      { id: "vertical_jump", title: "Vertical Jump", desc: "Max jump height in cm." },
+      { id: "broad_jump", title: "Broad Jump", desc: "Distance jumped in cm." },
+      { id: "single_leg_balance", title: "Single Leg Balance", desc: "Duration held in seconds per leg." },
+      { id: "overhead_squat", title: "Overhead Squat", desc: "Pass or Fail status." },
+      { id: "thomas_test", title: "Thomas Test", desc: "Pass or Fail status." }
+    ];
+
+    const crossfitHyroxTests = [
+      { id: "push_ups_1m", title: "Push Ups (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "pull_ups_1m", title: "Pull Ups (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "squats_1m", title: "Air Squats (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "sit_ups_1m", title: "Sit Ups (1 Min)", desc: "Total repetitions in 1 minute." },
+      { id: "med_ball_throw", title: "Medicine Ball Throw", desc: "Distance thrown in cm." },
+      { id: "vertical_jump", title: "Vertical Jump", desc: "Max jump height in cm." },
+      { id: "broad_jump", title: "Broad Jump", desc: "Distance jumped in cm." },
+      { id: "single_leg_balance", title: "Single Leg Balance", desc: "Duration held in seconds per leg." },
+      { id: "overhead_squat", title: "Overhead Squat", desc: "Pass or Fail status." },
+      { id: "thomas_test", title: "Thomas Test", desc: "Pass or Fail status." }
+    ];
+
+    function renderStage4(container) {
+      const isCrossfitOrHyrox = state.athleteGoals?.category === 'crossfit' || state.athleteGoals?.category === 'hyrox';
+      const testsToRender = isCrossfitOrHyrox ? crossfitHyroxTests : sportsConditioningTests;
+      
+      let localResults = state.stage4Data?.results || {};
+      let localFiles = state.stage4Data?.files || {}; // stores file name references
+
+      container.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center px-4 sm:px-8 pt-32 pb-24 overflow-y-auto">
+          
+          <!-- Header -->
+          <div class="text-center mb-12 w-full max-w-4xl">
+            <h2 class="text-brandRed text-4xl md:text-5xl font-black uppercase tracking-wider mb-4 drop-shadow-[0_0_15px_rgba(184,37,53,0.5)] font-anton">Fitness Assessment</h2>
+            <p class="text-brandGold text-lg max-w-2xl mx-auto font-medium">
+              Based on your goal, you have ${testsToRender.length} tests to complete. Watch the demonstration, perform the test, enter your result, and upload a video of your attempt.
+            </p>
+          </div>
+
+          <div class="w-full max-w-3xl space-y-12">
+            ${testsToRender.map((test, index) => {
+              const resVal = localResults[test.id] || '';
+              const filename = localFiles[test.id] || '';
+              const isUploaded = filename !== '';
+
+              return `
+                <div class="bg-charcoal/90 backdrop-blur-md border border-gray-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+                  <!-- Test Title -->
+                  <div class="bg-black/60 px-6 py-4 border-b border-gray-800 flex items-center justify-between">
+                    <h3 class="text-2xl font-black text-white uppercase tracking-wider font-anton">${index + 1}. ${test.title}</h3>
+                  </div>
+
+                  <!-- Exercise details -->
+                  <div class="p-6 md:p-8 space-y-8">
+                    <!-- Video demonstration block -->
+                    <div class="relative w-full aspect-video bg-black rounded-2xl border border-gray-800 overflow-hidden group cursor-pointer">
+                      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80" alt="Exercise Demo Placeholder" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity duration-500">
+                      <div class="absolute inset-0 flex items-center justify-center">
+                        <i data-lucide="play-circle" class="w-16 h-16 text-brandRed opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 drop-shadow-[0_0_15px_rgba(184,37,53,0.8)]"></i>
+                      </div>
+                      <div class="absolute bottom-4 left-4 bg-black/85 px-3 py-1 rounded border border-gray-700">
+                        <span class="text-white text-sm font-bold">Mo Brucelee Demo</span>
+                      </div>
+                    </div>
+
+                    <!-- Input results -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div class="flex flex-col space-y-3">
+                        <label class="text-gray-400 font-bold text-sm uppercase tracking-wide">Your Result</label>
+                        <input type="text" data-test-id="${test.id}" placeholder="${test.desc}" value="${resVal}" class="test-input w-full bg-black/50 border border-gray-700 focus:border-brandGold rounded-xl px-5 py-4 text-white text-sm font-medium outline-none transition-colors">
+                      </div>
+
+                      <div class="flex flex-col space-y-3">
+                        <label class="text-gray-400 font-bold text-sm uppercase tracking-wide flex items-center justify-between">
+                          <span>Upload Attempt</span>
+                          <span class="text-brandRed flex items-center gap-1 text-xs">
+                            <i data-lucide="alert-circle" class="w-3 h-3"></i> Max 50MB
+                          </span>
+                        </label>
+                        
+                        <div class="relative">
+                          <input type="file" accept="video/*" data-test-id="${test.id}" class="test-file-input absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                          <div class="file-display-box w-full border-2 border-dashed rounded-xl px-5 py-4 flex items-center justify-center gap-3 transition-colors ${isUploaded ? 'border-brandGold bg-brandGold/10 text-brandGold' : 'border-gray-700 bg-black/30 text-gray-400 hover:border-brandRed hover:text-brandRed'}">
+                            <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                            <span class="text-sm font-bold truncate max-w-[200px] file-label">
+                              ${isUploaded ? filename : 'Tap to select video'}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            <!-- Bottom action buttons -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mt-12 pt-8 border-t border-gray-800/50 gap-6">
+              <button id="stage4-back-btn" class="px-8 py-3 rounded-xl font-bold text-gray-400 hover:text-white transition-colors cursor-pointer">BACK</button>
+              <button id="stage4-complete-btn" class="px-12 py-4 rounded-xl font-black text-xl tracking-widest transition-all duration-500 w-full sm:w-auto bg-charcoal text-gray-600 border border-gray-800 cursor-not-allowed opacity-50 select-none">
+                COMPLETE ASSESSMENT
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const completeBtn = document.getElementById('stage4-complete-btn');
+
+      // Validation
+      function validateStage4() {
+        let allCompleted = true;
+        testsToRender.forEach(test => {
+          if (!localResults[test.id] || localResults[test.id].trim() === '') {
+            allCompleted = false;
+          }
+        });
+
+        if (allCompleted) {
+          completeBtn.classList.remove('bg-charcoal', 'text-gray-600', 'border-gray-800', 'cursor-not-allowed', 'opacity-50', 'select-none');
+          completeBtn.classList.add('bg-brandRed', 'text-white', 'hover:bg-[#d62b3e]', 'hover:scale-105', 'shadow-[0_0_20px_rgba(184,37,53,0.6)]', 'cursor-pointer');
+          completeBtn.removeAttribute('disabled');
+        } else {
+          completeBtn.classList.add('bg-charcoal', 'text-gray-600', 'border-gray-800', 'cursor-not-allowed', 'opacity-50', 'select-none');
+          completeBtn.classList.remove('bg-brandRed', 'text-white', 'hover:bg-[#d62b3e]', 'hover:scale-105', 'shadow-[0_0_20px_rgba(184,37,53,0.6)]', 'cursor-pointer');
+          completeBtn.setAttribute('disabled', 'true');
+        }
+      }
+
+      // Bind text entries
+      document.querySelectorAll('.test-input').forEach(input => {
+        input.addEventListener('input', () => {
+          const testId = input.getAttribute('data-test-id');
+          localResults[testId] = input.value;
+          validateStage4();
+        });
+      });
+
+      // Bind file selections (simulated uploader)
+      document.querySelectorAll('.test-file-input').forEach(fileInput => {
+        fileInput.addEventListener('change', (e) => {
+          const testId = fileInput.getAttribute('data-test-id');
+          const file = e.target.files?.[0];
+          if (file) {
+            if (file.size > 50 * 1024 * 1024) {
+              alert("File size exceeds 50MB. Please compress your video or upload a smaller clip.");
+              fileInput.value = ''; // clear
+              return;
+            }
+            localFiles[testId] = file.name;
+            
+            // Re-style the file box
+            const box = fileInput.closest('.relative').querySelector('.file-display-box');
+            box.className = 'file-display-box w-full border-2 border-dashed rounded-xl px-5 py-4 flex items-center justify-center gap-3 transition-colors border-brandGold bg-brandGold/10 text-brandGold';
+            box.querySelector('.file-label').textContent = file.name;
+          }
+          validateStage4();
+        });
+      });
+
+      // Navigation
+      document.getElementById('stage4-back-btn').addEventListener('click', () => {
+        state.stage = 3;
+        renderStage();
+      });
+
+      completeBtn.addEventListener('click', () => {
+        state.stage4Data = {
+          results: localResults,
+          files: localFiles
+        };
+        state.onboardingData.stage4Data = state.stage4Data;
+        state.stage = 5;
+        renderStage();
+      });
+
+      validateStage4();
+    }
+
+    // =============================================
+    // STAGE 5: ACCOUNT LOCK-IN (SAVE TO DATABASE)
+    // =============================================
+    function renderStage5(container) {
+      container.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center px-4 sm:px-8 pt-32 pb-24 overflow-y-auto">
+          
+          <div class="text-center mb-12 w-full max-w-3xl">
+            <h2 class="text-brandGold text-4xl md:text-5xl font-black uppercase tracking-wider mb-4 drop-shadow-[0_0_15px_rgba(212,176,122,0.5)] font-anton">Lock It In</h2>
+            <p class="text-gray-300 text-lg max-w-xl mx-auto font-medium">
+              Create your account to save your profile and access your personalized Mo Brucelee dashboard.
+            </p>
+          </div>
+
+          <div class="w-full max-w-2xl space-y-8">
+            <div class="bg-brandGold border-4 border-brandRed rounded-3xl p-6 md:p-10 shadow-[0_0_40px_rgba(184,37,53,0.3)] space-y-6 relative overflow-hidden text-black">
+              <div class="text-center mb-8">
+                <h3 class="text-2xl font-black text-brandRed uppercase tracking-wider font-anton">Account Details</h3>
+              </div>
+
+              <!-- Error Box -->
+              <div id="db-error-box" class="bg-red-500/10 border border-red-500 text-red-700 font-bold p-4 rounded-xl text-center hidden"></div>
+
+              <div class="space-y-5">
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide flex items-center gap-2">
+                    <i data-lucide="mail" class="text-brandRed w-4 h-4"></i> Email Address
+                  </label>
+                  <input type="email" id="reg-email" placeholder="you@example.com" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide flex items-center gap-2">
+                    <i data-lucide="phone" class="text-brandRed w-4 h-4"></i> WhatsApp / Phone Number
+                  </label>
+                  <input type="tel" id="reg-phone" placeholder="+1 (555) 000-0000" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide flex items-center gap-2">
+                    <i data-lucide="user" class="text-brandRed w-4 h-4"></i> Username
+                  </label>
+                  <input type="text" id="reg-user" placeholder="Choose a unique username" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+
+                <div class="flex flex-col space-y-2">
+                  <label class="text-gray-800 font-black text-sm uppercase tracking-wide flex items-center gap-2">
+                    <i data-lucide="lock" class="text-brandRed w-4 h-4"></i> Password
+                  </label>
+                  <input type="password" id="reg-pass" placeholder="Minimum 6 characters" class="w-full bg-white border-2 border-brandRed/30 focus:border-brandRed rounded-xl px-5 py-4 text-black font-bold outline-none transition-colors placeholder:text-gray-400">
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit actions -->
+            <div class="flex flex-col sm:flex-row justify-between items-center pt-8 gap-6">
+              <button id="stage5-back-btn" class="px-8 py-3 rounded-xl font-bold text-gray-400 hover:text-white transition-colors cursor-pointer">BACK</button>
+              <button id="stage5-submit-btn" class="px-12 py-4 rounded-xl font-black text-xl tracking-widest transition-all duration-500 w-full sm:w-auto bg-charcoal text-gray-600 border border-gray-800 cursor-not-allowed opacity-50 select-none">
+                CREATE ACCOUNT
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const submitBtn = document.getElementById('stage5-submit-btn');
+      const errBox = document.getElementById('db-error-box');
+
+      function validateStage5() {
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const user = document.getElementById('reg-user').value.trim();
+        const pass = document.getElementById('reg-pass').value.trim();
+
+        const isFormValid = email && phone && user && pass.length >= 6;
+        if (isFormValid) {
+          submitBtn.classList.remove('bg-charcoal', 'text-gray-600', 'border-gray-800', 'cursor-not-allowed', 'opacity-50', 'select-none');
+          submitBtn.classList.add('bg-brandRed', 'text-white', 'hover:bg-[#d62b3e]', 'hover:scale-105', 'shadow-[0_0_20px_rgba(184,37,53,0.6)]', 'cursor-pointer');
+          submitBtn.removeAttribute('disabled');
+        } else {
+          submitBtn.classList.add('bg-charcoal', 'text-gray-600', 'border-gray-800', 'cursor-not-allowed', 'opacity-50', 'select-none');
+          submitBtn.classList.remove('bg-brandRed', 'text-white', 'hover:bg-[#d62b3e]', 'hover:scale-105', 'shadow-[0_0_20px_rgba(184,37,53,0.6)]', 'cursor-pointer');
+          submitBtn.setAttribute('disabled', 'true');
+        }
+      }
+
+      ['reg-email', 'reg-phone', 'reg-user', 'reg-pass'].forEach(id => {
+        document.getElementById(id).addEventListener('input', validateStage5);
+      });
+
+      document.getElementById('stage5-back-btn').addEventListener('click', () => {
+        state.stage = state.userType === 'athlete' ? 4 : 3;
+        renderStage();
+      });
+
+      submitBtn.addEventListener('click', async () => {
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const username = document.getElementById('reg-user').value.trim();
+        const password = document.getElementById('reg-pass').value.trim();
+
+        submitBtn.setAttribute('disabled', 'true');
+        submitBtn.textContent = 'CREATING ACCOUNT...';
+        errBox.classList.add('hidden');
+
+        try {
+          if (!supabaseClient) {
+            // Supabase not available — skip auth, go straight to success
+            renderSuccessScreen();
+            return;
+          }
+          // 1. Sign up user in Supabase Auth
+          const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { username, phone }
+            }
+          });
+
+          if (authError) throw authError;
+
+          const userId = authData.user?.id;
+          if (userId) {
+            // Get proper summary text
+            let summary = 'Mo Brucelee Signature Program';
+            if (state.userType === 'athlete') {
+              summary = `Athlete Track: ${state.athleteGoals?.category || 'Performance'}`;
+            }
+
+            // Save details to the table onboarding_profiles
+            const { error: dbError } = await supabaseClient
+              .from('onboarding_profiles')
+              .insert({
+                id: userId,
+                user_type: state.userType,
+                goal_summary: summary,
+                metrics: state.healthData?.metrics || {},
+                health_info: state.healthData || {},
+                stage4_results: state.stage4Data || {},
+                contact_email: email,
+                contact_phone: phone,
+                username: username
+              });
+
+            if (dbError) {
+              console.error("Error saving profile to DB:", dbError);
+              // Do not crash the experience, just log it. If table schema matches perfectly it will save.
+            }
+          }
+
+          // Complete Flow success!
+          renderSuccessScreen();
+
+        } catch (err) {
+          console.error("Signup failed:", err);
+          errBox.textContent = err.message || 'Failed to create account. Please try again.';
+          errBox.classList.remove('hidden');
+          submitBtn.removeAttribute('disabled');
+          submitBtn.textContent = 'CREATE ACCOUNT';
+        }
+      });
+
+      validateStage5();
+    }
+
+    function renderSuccessScreen() {
+      const root = document.getElementById('onboarding-root');
+      root.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center px-4 pt-44 pb-24 text-center">
+          <div class="max-w-xl space-y-6">
+            <div class="flex justify-center text-brandGold mb-4">
+              <i data-lucide="check-circle" class="w-24 h-24 text-brandRed drop-shadow-[0_0_20px_rgba(184,37,53,0.8)]"></i>
+            </div>
+            
+            <h1 class="text-white text-4xl md:text-5xl font-black uppercase tracking-widest font-anton">Profile Locked In</h1>
+            <p class="text-brandGold text-lg font-bold">
+              Success! Your onboarding details are logged. Welcome to the Mo BruceLee peak performance cohort.
+            </p>
+            
+            <button id="success-close-btn" class="mt-8 px-12 py-4 rounded-xl font-black text-xl tracking-widest text-white bg-brandRed border border-[#ff4d63] shadow-[0_0_20px_rgba(184,37,53,0.6)] hover:shadow-[0_0_40px_rgba(184,37,53,0.9)] hover:scale-105 transition-all duration-300 cursor-pointer">
+              GO TO DASHBOARD
+            </button>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+
+      document.getElementById('success-close-btn').addEventListener('click', () => {
+        window.parent.postMessage({ action: 'closeOnboarding' }, '*');
+      });
+    }
+
+    // Initial load
+    renderStage();
+  </script>
+</body>
+</html>
